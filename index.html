@@ -281,11 +281,48 @@ const PRODUCTS = [
   ["Baby lotion","Gentle on skin","Baby care","🍼"],
   ["Multivitamin","Daily wellness","Wellness","🌿"],
   ["Moisturiser","Dry skin care","Skin care","🧴"],
-  ["Ayurvedic cough drops","Herbal relief","Ayurvedic","🌱"]
+  ["Ayurvedic cough drops","Herbal relief","Ayurvedic","🌱"],
+  ["Paracetamol 500 mg","Fever and body pain","Medicines","💊"],
+  ["Ibuprofen 400 mg","Pain and inflammation","Medicines","💊"],
+  ["Pantoprazole 40 mg","Acidity and heartburn","Medicines","💊"],
+  ["ORS powder (orange)","Rehydration drink","Healthcare","🥤"],
+  ["Electral glucose drink","Energy and hydration","Nutrition","🥤"],
+  ["Cold and flu tablets","Blocked nose and cold","Medicines","💊"],
+  ["Throat lozenges","Sore throat relief","Medicines","🍬"],
+  ["Antiseptic liquid","For cuts and wounds","First aid","🧴"],
+  ["Antiseptic cream","For minor cuts and burns","First aid","🧴"],
+  ["Adhesive bandages","Pack of strips","First aid","🩹"],
+  ["Crepe bandage","Sprain and support","First aid","🩹"],
+  ["Surgical gloves","Pack of gloves","First aid","🧤"],
+  ["Digital BP monitor","Blood pressure at home","Healthcare","🩺"],
+  ["Glucometer strips","For blood sugar testing","Healthcare","🩸"],
+  ["Pulse oximeter","Oxygen level check","Healthcare","📟"],
+  ["Steam inhaler","Relief from blocked nose","Healthcare","💨"],
+  ["Hot water bag","Pain and cramp relief","Healthcare","♨️"],
+  ["Calcium and vitamin D3","Bone health","Nutrition","🦴"],
+  ["Vitamin B complex","Energy and nerves","Nutrition","💊"],
+  ["Zinc tablets","Immunity support","Nutrition","💊"],
+  ["Protein powder","Daily protein","Nutrition","💪"],
+  ["Omega-3 capsules","Heart health","Wellness","🐟"],
+  ["Chyawanprash","Ayurvedic immunity","Ayurvedic","🍯"],
+  ["Tulsi drops","Herbal immunity","Ayurvedic","🌿"],
+  ["Aloe vera gel","Skin and burn care","Skin care","🌵"],
+  ["Sunscreen SPF 50","Sun protection","Skin care","☀️"],
+  ["Face wash","Daily cleansing","Skin care","🧼"],
+  ["Body lotion","Dry skin care","Skin care","🧴"],
+  ["Baby wipes","Gentle cleaning","Baby care","👶"],
+  ["Baby powder","Fresh and dry","Baby care","🍼"],
+  ["Baby cereal","Infant nutrition","Baby care","🥣"],
+  ["Feeding bottle","BPA-free bottle","Baby care","🍼"],
+  ["Sanitary pads","Pack of pads","Wellness","🌸"],
+  ["Adult diapers","Comfort and protection","Healthcare","🩲"],
+  ["Mosquito repellent","Protection from bites","Wellness","🦟"],
+  ["Eye drops (lubricant)","Dry and tired eyes","Medicines","👁️"],
+  ["Cotton roll","Pure absorbent cotton","First aid","☁️"]
 ];
 const $ = id => document.getElementById(id);
 const tel = SHOP.phone, mailto = "mailto:" + SHOP.email;
-let cart = [], mode = "Pickup", activeCat = "";
+let cart = [], mode = "Pickup", activeCat = "", showAll = false;
 try { cart = JSON.parse(localStorage.getItem("saiCart") || "[]").filter(i => i && i.n && i.q > 0); } catch(e){}
 const save = () => { try { localStorage.setItem("saiCart", JSON.stringify(cart)); } catch(e){} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -309,23 +346,23 @@ $("cats").innerHTML = CATS.map(([n,e]) => `<button class="cat" data-cat="${esc(n
 function render() {
   const q = $("q").value.trim().toLowerCase();
   const list = PRODUCTS.filter(p => (!activeCat || p[2] === activeCat) && (!q || (p[0] + " " + p[1] + " " + p[2]).toLowerCase().includes(q)));
-  $("shopTitle").textContent = activeCat || (q ? "Search results" : "Popular products");
-  $("clearCat").hidden = !activeCat && !q;
+  $("shopTitle").textContent = activeCat || (q ? "Search results" : showAll ? "All products" : "Popular products");
+  $("clearCat").hidden = !activeCat && !q && !showAll;
   document.querySelectorAll(".cat").forEach(b => b.classList.toggle("on", b.dataset.cat === activeCat));
-  const shown = (!activeCat && !q) ? list.slice(0, 8) : list;
+  const shown = (!activeCat && !q && !showAll) ? list.slice(0, 8) : list;
   $("grid").innerHTML = shown.length ? shown.map(p => `
     <article class="card"><div class="pic" aria-hidden="true">${p[3]}</div>
       <h3>${esc(p[0])}</h3><small>${esc(p[1])}</small>
       <div class="foot"><span>Price on confirmation</span><button class="add" data-add="${esc(p[0])}">Add to list</button></div></article>`).join("")
     : `<div class="empty"><p><b>"${esc($("q").value.trim())}"</b> is not in our quick list, but we may still have it.</p><p style="margin-top:12px"><button class="add" data-add="${esc($("q").value.trim())}">Add it to my list</button></p></div>`;
 }
-function setCat(c) { activeCat = c; $("q").value = ""; render(); }
+function setCat(c) { activeCat = c; showAll = c === ""; $("q").value = ""; render(); }
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-add]"); if (a) { add(a.dataset.add); return; }
   const c = e.target.closest("[data-cat]"); if (c) { setCat(c.dataset.cat); if (c.tagName === "BUTTON") $("shop").scrollIntoView({behavior:"smooth"}); return; }
   if (e.target.closest("[data-rx]")) { e.preventDefault(); $("rxc").checked = true; openCart(); }
 });
-$("clearCat").addEventListener("click", e => { e.preventDefault(); setCat(""); });
+$("clearCat").addEventListener("click", e => { e.preventDefault(); setCat(""); showAll = false; render(); });
 $("searchForm").addEventListener("submit", e => { e.preventDefault(); activeCat = ""; render(); $("shop").scrollIntoView({behavior:"smooth"}); });
 $("q").addEventListener("input", () => { activeCat = ""; render(); });
 
