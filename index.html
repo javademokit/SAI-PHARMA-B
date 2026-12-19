@@ -60,7 +60,7 @@
   .p1{background:#dff3e2}.p2{background:#fde4ea}.p3{background:#dcecfb}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;background:#fff}
-  .card .pic{height:130px;border-radius:10px;background:var(--g4);display:grid;place-items:center;font-size:56px}
+  .card .pic{height:140px;border-radius:10px;background:linear-gradient(160deg,#f6fbf7,#e3f1e6);padding:8px}
   .card h3{font-size:16px;margin-top:12px;font-weight:700}
   .card small{color:var(--mut);font-size:13px}
   .card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -111,7 +111,7 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   @media(max-width:980px){.hero{grid-template-columns:1fr}.hero .txt{padding:28px 24px 0}.hero svg.art{max-height:230px}.trust{flex-direction:row;flex-wrap:wrap;padding:16px 20px}.catgrid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.promos,.visit{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}.why div+div{border-left:0}.why div:nth-child(n+3){border-top:1px solid var(--line)}}
-  @media(max-width:640px){.hrow{flex-wrap:wrap;gap:10px}.brand{order:1}.cartbtn{order:2;margin-left:auto}.search{order:3;flex-basis:100%}.topbar .rt{display:none}.catgrid{grid-template-columns:repeat(4,1fr);gap:8px}.cat{font-size:12px;padding:12px 2px 8px}.cat .e{width:48px;height:48px;font-size:24px}.grid{gap:10px}.card .pic{height:100px;font-size:44px}.add{padding:7px 10px;font-size:13px}.card .foot span{display:none}.rx{padding:22px}.why{grid-template-columns:1fr}.why div:nth-child(n+2){border-top:1px solid var(--line)}}
+  @media(max-width:640px){.hrow{flex-wrap:wrap;gap:10px}.brand{order:1}.cartbtn{order:2;margin-left:auto}.search{order:3;flex-basis:100%}.topbar .rt{display:none}.catgrid{grid-template-columns:repeat(4,1fr);gap:8px}.cat{font-size:12px;padding:12px 2px 8px}.cat .e{width:48px;height:48px;font-size:24px}.grid{gap:10px}.card .pic{height:104px}.add{padding:7px 10px;font-size:13px}.card .foot span{display:none}.rx{padding:22px}.why{grid-template-columns:1fr}.why div:nth-child(n+2){border-top:1px solid var(--line)}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -342,6 +342,56 @@ $("copy").textContent = "© " + new Date().getFullYear() + " " + SHOP.name + ". 
 /* categories */
 $("cats").innerHTML = CATS.map(([n,e]) => `<button class="cat" data-cat="${esc(n)}"><span class="e">${e}</span>${esc(n)}</button>`).join("");
 
+/* product pack illustrations */
+const TINT = {"Medicines":"#0b6b32","Healthcare":"#1e6fb8","Baby care":"#d9568a","Wellness":"#7a5bb8","Skin care":"#d9822b","Nutrition":"#e29a12","Ayurvedic":"#3f8f36","First aid":"#d33a3a"};
+function packType(n) {
+  n = n.toLowerCase();
+  if (/eye drops/.test(n)) return "dropper";
+  if (/sachet|ors |electral/.test(n + " ")) return "sachet";
+  if (/gel|cream|aloe|sunscreen|moisturi|lotion/.test(n)) return "tube";
+  if (/syrup|liquid|sanitizer|face wash|feeding|tulsi|repellent|cough drops/.test(n)) return "bottle";
+  if (/powder|protein|chyawanprash|cereal|glucose/.test(n)) return "jar";
+  if (/thermometer|monitor|oximeter|inhaler|glucometer/.test(n)) return "device";
+  if (/mg|tablet|capsule|vitamin|zinc|calcium|omega|multivit|lozenge|antacid|b complex/.test(n)) return "strip";
+  return "box";
+}
+function packLines(n) {
+  if (n.length <= 12) return [n];
+  const mid = n.length / 2; let best = -1, bd = 99;
+  for (let i = 0; i < n.length; i++) if (n[i] === " " && Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; }
+  if (best < 0) return [n.slice(0, 13)];
+  return [n.slice(0, best), n.slice(best + 1)].map(x => x.slice(0, 14));
+}
+function packText(n, x, y, fill, fs) {
+  return `<text text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="${fs}" fill="${fill}">` +
+    packLines(n).map((t, i) => `<tspan x="${x}" y="${y + i * (fs + 2)}">${esc(t)}</tspan>`).join("") + `</text>`;
+}
+function art(p) {
+  const n = p[0], c = TINT[p[2]] || "#0b6b32", t = packType(n);
+  let g = "";
+  if (t === "strip") {
+    let pk = "";
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const x = 36 + i * 23, y = 48 + r * 26;
+      pk += `<rect x="${x - 9}" y="${y - 10}" width="18" height="20" rx="9" fill="#fff" stroke="#c6cfd6"/><rect x="${x - 5}" y="${y - 6}" width="10" height="12" rx="5" fill="${i % 2 ? "#f4b942" : "#f6f6f6"}" stroke="#d6dce1"/>`; }
+    g = `<rect x="16" y="12" width="108" height="86" rx="9" fill="#e9edf0" stroke="#c4ccd2"/><rect x="16" y="12" width="108" height="26" rx="9" fill="${c}"/><rect x="16" y="26" width="108" height="12" fill="${c}"/>${packText(n, 70, 25, "#fff", 8)}${pk}`;
+  } else if (t === "bottle") {
+    g = `<rect x="57" y="6" width="26" height="13" rx="3" fill="#2b2b2b"/><rect x="62" y="19" width="16" height="10" fill="#9a5316"/><rect x="40" y="28" width="60" height="72" rx="12" fill="#b8651b"/><rect x="40" y="28" width="14" height="72" rx="8" fill="#fff" opacity=".18"/><rect x="45" y="50" width="50" height="38" rx="4" fill="#fff"/><rect x="45" y="50" width="50" height="11" rx="4" fill="${c}"/>${packText(n, 70, 75, "#1c2b22", 8)}`;
+  } else if (t === "sachet") {
+    g = `<rect x="28" y="10" width="84" height="90" rx="4" fill="${c}"/><path d="M28 10h84M28 100h84" stroke="#fff" stroke-width="6" stroke-dasharray="3 3" opacity=".7"/><circle cx="70" cy="38" r="13" fill="#fff"/><path d="M66 31h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="${c}" transform="scale(.7) translate(30 15)"/>${packText(n, 70, 68, "#fff", 10)}`;
+  } else if (t === "tube") {
+    g = `<rect x="57" y="4" width="26" height="14" rx="3" fill="${c}"/><rect x="42" y="18" width="56" height="74" rx="9" fill="#fff" stroke="#cdd5db"/><rect x="42" y="38" width="56" height="30" fill="${c}"/>${packText(n, 70, 51, "#fff", 8)}<rect x="42" y="92" width="56" height="8" rx="2" fill="#cfd6dc"/>`;
+  } else if (t === "jar") {
+    g = `<rect x="36" y="12" width="68" height="18" rx="6" fill="#2b2b2b"/><rect x="32" y="30" width="76" height="68" rx="12" fill="#f4eee0" stroke="#e0d7c0"/><rect x="32" y="48" width="76" height="34" fill="${c}"/>${packText(n, 70, 62, "#fff", 8.5)}`;
+  } else if (t === "device") {
+    g = `<rect x="22" y="20" width="96" height="70" rx="14" fill="#f2f5f7" stroke="#c4ccd2"/><rect x="36" y="32" width="68" height="28" rx="5" fill="#16352a"/><text x="70" y="52" text-anchor="middle" font-family="monospace" font-weight="700" font-size="17" fill="#8df0a8">98.6</text><circle cx="70" cy="75" r="6" fill="${c}"/>${packText(n.length > 14 ? n.slice(0, 13) : n, 70, 100, c, 0)}`;
+  } else if (t === "dropper") {
+    g = `<rect x="60" y="4" width="20" height="18" rx="5" fill="${c}"/><rect x="64" y="22" width="12" height="10" fill="#cfe3ef"/><rect x="46" y="32" width="48" height="66" rx="10" fill="#d6ecf8" stroke="#b6d4e6"/><rect x="50" y="52" width="40" height="30" rx="3" fill="#fff"/><rect x="50" y="52" width="40" height="9" fill="${c}"/>${packText(n, 70, 73, "#1c2b22", 6.5)}`;
+  } else {
+    g = `<rect x="22" y="16" width="96" height="80" rx="7" fill="#fff" stroke="#cdd5db"/><rect x="22" y="16" width="96" height="30" rx="7" fill="${c}"/><rect x="22" y="34" width="96" height="12" fill="${c}"/>${packText(n, 70, 34, "#fff", 8.5)}<path d="M66 58h8v9h9v8h-9v9h-8v-9h-9v-8h9z" fill="${c}" opacity=".85"/>`;
+  }
+  return `<div class="pic" aria-hidden="true"><svg viewBox="0 0 140 110" width="100%" height="100%"><ellipse cx="70" cy="103" rx="38" ry="4" fill="rgba(0,0,0,.12)"/>${g}</svg></div>`;
+}
+
 /* products */
 function render() {
   const q = $("q").value.trim().toLowerCase();
@@ -351,7 +401,7 @@ function render() {
   document.querySelectorAll(".cat").forEach(b => b.classList.toggle("on", b.dataset.cat === activeCat));
   const shown = (!activeCat && !q && !showAll) ? list.slice(0, 8) : list;
   $("grid").innerHTML = shown.length ? shown.map(p => `
-    <article class="card"><div class="pic" aria-hidden="true">${p[3]}</div>
+    <article class="card">${art(p)}
       <h3>${esc(p[0])}</h3><small>${esc(p[1])}</small>
       <div class="foot"><span>Price on confirmation</span><button class="add" data-add="${esc(p[0])}">Add to list</button></div></article>`).join("")
     : `<div class="empty"><p><b>"${esc($("q").value.trim())}"</b> is not in our quick list, but we may still have it.</p><p style="margin-top:12px"><button class="add" data-add="${esc($("q").value.trim())}">Add it to my list</button></p></div>`;
