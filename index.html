@@ -223,6 +223,7 @@
       .call { display: none; } .fgrid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 860px) {
+      .hero-art { margin-right: 0; min-height: 230px !important; } .hero-art .glass { right: auto; width: auto; }
       .hero { grid-template-columns: 1fr; } .hero-copy { padding: 34px 26px 6px; } .hero-art { min-height: 270px; }
       .glass { position: relative; right: auto; top: auto; transform: none; width: auto; margin: 0 20px 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px 10px; }
       .glass div { flex-direction: column; text-align: center; font-size: .78rem; gap: 7px; } .glass div + div { border-top: 0; border-left: 1px solid rgba(10,122,59,.14); }
@@ -271,6 +272,32 @@
     @media (max-width: 1080px) { .offers { grid-template-columns: 1fr; } .why { grid-template-columns: 1fr 1fr; } .wc + .wc { border-left: 0; } .fb { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .why { grid-template-columns: 1fr; } .pic { height: 120px; } .ob h3 { font-size: 1.4rem; } .ob svg.art { width: 84px; } }
     .by { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; } .zlogo { background: #fff; border-radius: 10px; padding: 4px 10px; display: inline-flex; } .zlogo img { height: 28px; width: auto; display: block; }
+
+    /* v3: reference images */
+    .logo { height: 54px; width: auto; display: block; }
+    footer .logo { height: 58px; }
+    .hero { background: linear-gradient(90deg, #f3f9f1 0%, #e6f3da 40%, #dff0d2 100%); }
+    .hero { min-height: 300px; grid-template-columns: .78fr 1.22fr; }
+    .hero-copy { padding: 30px 10px 30px 40px !important; } .hero h1 { margin: 12px 0 10px; font-size: clamp(2.2rem, 4vw, 3.3rem); } .hero p.lead { margin-bottom: 18px; font-size: 1rem; }
+    .hero-art { min-height: 300px; margin-right: 262px; }
+    .hero-art .glass { right: -250px; width: 238px; background: rgba(236,248,232,.85); }
+    img.hp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 88%, transparent 100%); }
+    .glass { z-index: 2; }
+    .tiles { grid-template-columns: repeat(8, 1fr); gap: 12px; }
+    .tile.img { padding: 0; border: 0; background: transparent; border-radius: 18px; overflow: hidden; box-shadow: none; }
+    .tile.img img { width: 100%; height: auto; display: block; border-radius: 18px; }
+    .tile.img:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .ob.img { padding: 0; min-height: 0; border: 0; background: transparent; cursor: pointer; display: block; border-radius: 20px; overflow: hidden; }
+    .ob.img img { width: 100%; height: auto; display: block; transition: transform .25s; } .ob.img:hover img { transform: scale(1.02); }
+    .pic.photo { padding: 0; background: #fff !important; border: 0; height: 130px; }
+    .pic.photo img { width: 100%; height: 100%; object-fit: contain; position: relative; }
+    .rx { background: linear-gradient(110deg, #e0f8de, #d4f5cf); }
+    .rx .rxi { width: 170px; height: auto; border-radius: 16px; flex: none; mix-blend-mode: multiply; }
+    footer { background: #00573a; }
+    @media (max-width: 1080px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } .logo { height: 44px; } .rx .rxi { width: 120px; } }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr !important; } .hero-copy { padding: 26px 22px 8px !important; } .hero-art { margin-right: 0 !important; min-height: 320px !important; } .hero-art .glass { position: relative; right: auto !important; top: auto; transform: none; width: auto; margin: 0 14px 14px; z-index: 2; } img.hp { height: 100%; } .hero-art { display: flex; flex-direction: column; justify-content: flex-end; } }
+    @media (max-width: 640px) { .tiles { grid-template-columns: repeat(4, 1fr) !important; gap: 8px; } .strip .r a:nth-child(n+3) { display: none; } .strip .wrap { justify-content: center; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
@@ -285,10 +312,7 @@
   <header>
     <div class="wrap">
       <div class="top">
-        <a class="brand" href="#top" aria-label="Sri Sai Pharma home">
-          <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z" fill="#fff"/></svg></span>
-          <span class="brand-name">Sri Sai Pharma<small>Your health, our priority</small></span>
-        </a>
+        <a class="brand" href="#top" aria-label="Sri Sai Pharma home"><img class="logo" src="img/logo.png" alt="SAI Pharmacy - Your Health, Our Priority"></a>
         <form class="search" id="searchForm" role="search" autocomplete="off">
           <input id="q" type="search" placeholder="Search medicines, health products and more" aria-label="Search products">
           <button type="submit"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-xs">Search</span></button>
@@ -327,17 +351,7 @@
           </div>
         </div>
         <div class="hero-art" aria-hidden="false">
-          <svg class="scene" viewBox="0 0 520 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <circle cx="300" cy="230" r="190" fill="#fff" opacity=".45"/><circle cx="300" cy="230" r="130" fill="#fff" opacity=".5"/>
-            <g transform="rotate(-28 190 160)"><rect x="110" y="128" width="170" height="64" rx="32" fill="#fff"/><path d="M195 128h53a32 32 0 0 1 0 64h-53z" fill="#0a7a3b"/><rect x="122" y="138" width="60" height="9" rx="4.5" fill="#fff" opacity=".7"/></g>
-            <g transform="rotate(22 410 110)"><rect x="372" y="92" width="92" height="40" rx="20" fill="#f5b82e"/><path d="M418 92h26a20 20 0 0 1 0 40h-26z" fill="#fff"/></g>
-            <g><rect x="150" y="250" width="120" height="150" rx="22" fill="#fff"/><rect x="170" y="226" width="80" height="34" rx="10" fill="#0a7a3b"/><rect x="164" y="290" width="92" height="76" rx="12" fill="#e7f5ec"/><path d="M210 304v48M186 328h48" stroke="#0a7a3b" stroke-width="12" stroke-linecap="round"/></g>
-            <g><rect x="300" y="290" width="86" height="110" rx="18" fill="#fff"/><rect x="316" y="268" width="54" height="30" rx="9" fill="#f5b82e"/><rect x="312" y="318" width="62" height="50" rx="8" fill="#e7f5ec"/><path d="M322 336h42M322 348h28" stroke="#0a7a3b" stroke-width="5" stroke-linecap="round"/></g>
-            <g><circle cx="430" cy="330" r="46" fill="#fff"/><circle cx="430" cy="330" r="46" fill="none" stroke="#bfe6cb" stroke-width="4"/><path d="M430 338s-20-12-20-27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27z" fill="#0a7a3b"/></g>
-            <path d="M60 330c22-36 62-46 92-34-8 36-44 58-92 34z" fill="#7fcf99"/><path d="M60 330c26-14 50-26 76-34" stroke="#065a2b" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <path d="M470 220c-18-26-46-30-66-20 6 26 32 40 66 20z" fill="#9bdcb0"/>
-            <circle cx="95" cy="110" r="7" fill="#f5b82e"/><circle cx="470" cy="60" r="5" fill="#0a7a3b" opacity=".5"/><path d="M60 200h18M69 191v18" stroke="#0a7a3b" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-          </svg>
+          <img class="hp" src="img/hero.jpg" alt="A happy family">
           <div class="dots" id="dots" role="tablist" aria-label="Banner"></div>
           <div class="glass">
             <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>100% genuine medicines</div>
@@ -364,7 +378,7 @@
 
     <section style="padding-top:34px"><div class="wrap">
       <div class="rx">
-        <span class="big"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg></span>
+        <img class="rxi" src="img/rx.png" alt="">
         <div><h3>Upload your prescription</h3><p>Send a clear photo of your doctor's prescription on WhatsApp and our pharmacist will check it and prepare your order.</p></div>
         <button class="btn gold" type="button" data-open="rx">Send prescription <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
       </div>
@@ -424,7 +438,7 @@
     <div class="wrap">
       <div class="fgrid">
         <div>
-          <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z" fill="#fff"/></svg></span><span class="brand-name">Sri Sai Pharma<small>Your health, our priority</small></span></a>
+          <a class="brand" href="#top"><img class="logo" src="img/flogo.png" alt="SAI Pharmacy" style="border-radius:8px"></a>
           <p class="about">A licensed retail pharmacy in Whitefield, Bengaluru. Medicines are sold as per the Drugs and Cosmetics Act. Prescription medicines need a valid prescription.</p>
         </div>
         <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="#why">About us</a></li><li><a href="#visit">Contact us</a></li><li><a href="#" id="fTrack" target="_blank" rel="noopener noreferrer">Track order</a></li></ul></div>
@@ -616,10 +630,8 @@
     };
     function buildOffers() {
       const row = $("offerRow"); row.replaceChildren();
-      OFFERS.forEach((o) => {
-        const d = el("div", "ob " + o.cls), t = el("div"), h = el("h3"); h.innerHTML = o.big; t.append(h, el("p", "", o.sub));
-        if (o.chip) { const c = el(o.go ? "button" : "span", "chip" + (o.dark ? " dk" : ""), o.chip); if (o.go) { c.type = "button"; c.onclick = () => goCat(o.go); } t.append(c); }
-        const a = document.createElement("div"); a.innerHTML = OFFER_ART[o.art] || ""; d.append(t, a.firstChild); row.append(d);
+      [["o1.png", "Flat 20% OFF on Medicines", "medicines"], ["o2.png", "Up to 30% OFF on Wellness Products", "wellness"], ["o3.png", "Free delivery on orders above ₹500", ""]].forEach((o) => {
+        const b = el("button", "ob img"); b.type = "button"; const im = el("img"); im.src = "img/" + o[0]; im.alt = o[1]; b.append(im); if (o[2]) b.onclick = () => goCat(o[2]); else b.style.cursor = "default"; row.append(b);
       });
     }
 
@@ -640,6 +652,7 @@
       showSlide(0); restartSlides();
     }
     function restartSlides() { clearInterval(slideTimer); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) slideTimer = setInterval(() => showSlide((slide + 1) % SLIDES.length), 7000); }
+    const PHOTO = { "Digital thermometer": "p1.png", "ORS sachets": "p2.png", "Paracetamol 500 mg": "p3.png", "Cough syrup": "p4.png" };
     const ICON_OF = {}; CATS.forEach((c) => c.items.forEach((i) => { ICON_OF[i[0].toLowerCase()] = { icon: i[2], cat: c }; }));
 
     const $ = (id) => document.getElementById(id);
@@ -664,10 +677,11 @@
 
     /* categories, tiles, tabs */
     function iconBox(cls, c, k) { const d = el("span", cls); d.style.background = c.bg; d.style.color = c.fg; d.innerHTML = ico(k); return d; }
+    const REF_TILES = ["medicines", "devices", "baby", "wellness", "skin", "nutrition", "ayurvedic", "firstaid"];
     function buildCategories() {
       CATS.forEach((c) => {
-        const t = el("button", "tile"); t.type = "button"; t.append(iconBox("bub", c, c.icon), document.createTextNode(c.name)); t.append(el("small", "", c.note));
-        t.onclick = () => goCat(c.id); $("tiles").append(t);
+        const ti = REF_TILES.indexOf(c.id);
+        if (ti > -1) { const t = el("button", "tile img"); t.type = "button"; t.setAttribute("aria-label", c.name); const im = el("img"); im.src = "img/t" + (ti + 1) + ".png"; im.alt = c.name; t.append(im); t.onclick = () => goCat(c.id); $("tiles").append(t); }
         const d = el("button"); d.type = "button"; d.setAttribute("role", "menuitem"); d.append(iconBox("dot", c, c.icon), document.createTextNode(c.name));
         d.onclick = () => { closeDD(); goCat(c.id); }; $("dd").append(d);
         const li = el("li"), a = el("a", "", c.name); a.href = "#shop"; a.onclick = () => setCat(c.id); li.append(a); $("fcats").append(li);
@@ -692,7 +706,7 @@
     }
     function card(it) {
       const d = el("div", "pc");
-      const pic = el("div", "pic"); pic.innerHTML = packSvg(it.n, it.c.fg); d.append(pic);
+      const pic = el("div", "pic"); const ph = PHOTO[it.n]; if (ph) { pic.classList.add("photo"); const im = el("img"); im.src = "img/" + ph; im.alt = it.n; pic.append(im); } else pic.innerHTML = packSvg(it.n, it.c.fg); d.append(pic);
       if (it.price && it.mrp > it.price) d.append(el("span", "offbadge", Math.round((1 - it.price / it.mrp) * 100) + "% OFF"));
       d.append(el("h4", "", it.n), el("p", "note", it.note));
       if (it.price) { const pr = el("div", "priceRow"); pr.append(el("b", "", "₹" + it.price)); if (it.mrp > it.price) pr.append(el("s", "", "₹" + it.mrp)); d.append(pr); }
