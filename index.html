@@ -1,470 +1,671 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sri Sai Pharma | Licensed pharmacy in Whitefield, Bengaluru</title>
-<meta name="description" content="Make your medicine list, upload your prescription and send your order to Sri Sai Pharma, Whitefield, Bengaluru on WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{--g1:#0b6b32;--g2:#138a42;--g3:#e4f4e6;--g4:#f3faf4;--ink:#0f2a1a;--mut:#5b6b60;--line:#dbe6dd;--gold:#f4b942;--red:#d33a3a;--r:14px}
-  *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  .topbar{background:var(--g1);color:#fff;font-size:13px;font-weight:500}
-  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
-  .topbar span+span,.topbar a+a{margin-left:18px}
-  header.main{background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
-  .hrow{display:flex;align-items:center;gap:22px;padding:12px 0}
-  .brand{display:flex;align-items:center;gap:10px;flex:none}
-  .brand b{display:block;font-size:22px;font-weight:800;color:var(--g1);letter-spacing:-.3px;line-height:1.1}
-  .brand i{font-style:normal;font-size:12px;color:var(--g2);font-weight:600}
-  .search{flex:1;display:flex;border:2px solid var(--g1);border-radius:10px;overflow:hidden;min-width:0}
-  .search input{flex:1;border:0;padding:12px 14px;font:inherit;min-width:0;outline:none}
-  .search button{background:var(--g1);color:#fff;padding:0 22px;font-weight:700}
-  .cartbtn{display:flex;align-items:center;gap:8px;font-weight:700;flex:none;position:relative;padding:8px 4px}
-  .cartbtn em{position:absolute;top:-2px;left:16px;background:var(--red);color:#fff;font-style:normal;font-size:11px;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
-  nav.cats{background:var(--g1);border-radius:12px;margin-bottom:14px}
-  nav.cats ul{list-style:none;padding:0;display:flex;gap:4px;overflow-x:auto}
-  nav.cats a{display:block;color:#fff;padding:13px 16px;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
-  nav.cats a:hover,nav.cats a.on{border-color:var(--gold)}
-  .hero{background:linear-gradient(110deg,#fff 0%,#f3faf4 45%,#cfeed4 100%);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr 250px;align-items:center;min-height:300px;position:relative}
-  .hero .txt{padding:34px 10px 34px 36px}
-  .hero h1{font-size:clamp(36px,5vw,54px);line-height:1.05;font-weight:800;letter-spacing:-1.5px}
-  .hero h1 span{color:var(--g2);display:block}
-  .hero p{margin:16px 0 22px;font-size:18px;color:#2c4535;max-width:420px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:700;font-size:15px}
-  .btn.solid{background:var(--g1);color:#fff}.btn.solid:hover{background:#08582a}
-  .btn.line{border:2px solid var(--g1);color:var(--g1);background:#fff}.btn.line:hover{background:var(--g3)}
-  .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .hero svg.art{width:100%;height:auto;align-self:end}
-  .trust{background:rgba(255,255,255,.55);align-self:stretch;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;gap:20px}
-  .trust div{display:flex;gap:12px;align-items:center;font-weight:700;font-size:15px;line-height:1.25}
-  .trust small{display:block;font-weight:500;color:var(--mut);font-size:12px}
-  .trust .ic{width:42px;height:42px;border-radius:50%;background:var(--g3);display:grid;place-items:center;font-size:20px;flex:none}
-  h2.sec{font-size:24px;font-weight:800;letter-spacing:-.4px;margin:40px 0 16px;display:flex;justify-content:space-between;align-items:baseline}
-  h2.sec a{font-size:14px;color:var(--g1);font-weight:700}
-  .catgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
-  .cat{background:var(--g4);border:1px solid var(--line);border-radius:var(--r);padding:16px 6px 12px;text-align:center;font-weight:700;font-size:14px;transition:.15s}
-  .cat:hover,.cat.on{background:var(--g3);border-color:var(--g2);transform:translateY(-2px)}
-  .cat .e{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 8px;border-radius:50%;background:#fff;font-size:30px}
-  .promos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-  .promo{border-radius:var(--r);padding:22px 24px;min-height:128px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-  .promo h3{font-size:21px;line-height:1.2;font-weight:800}.promo p{font-size:14px;color:#33463a}
-  .p1{background:#dff3e2}.p2{background:#fde4ea}.p3{background:#dcecfb}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .card{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;background:#fff}
-  .card .pic{height:140px;border-radius:10px;background:linear-gradient(160deg,#f6fbf7,#e3f1e6);padding:8px}
-  .card h3{font-size:16px;margin-top:12px;font-weight:700}
-  .card small{color:var(--mut);font-size:13px}
-  .card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .card .foot span{font-size:12px;color:var(--mut)}
-  .add{background:var(--g1);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
-  .add:hover{background:#08582a}
-  .empty{grid-column:1/-1;background:var(--g4);border:1px dashed var(--g2);border-radius:var(--r);padding:28px;text-align:center}
-  .rx{background:linear-gradient(100deg,#d9f1dd,#eefaef);border-radius:18px;padding:26px 34px;display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
-  .rx .big{font-size:52px}.rx div.t{flex:1;min-width:240px}
-  .rx h3{font-size:28px;font-weight:800;color:var(--g1)}
-  .why{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r)}
-  .why div{display:flex;gap:12px;align-items:center;padding:20px;font-weight:700;line-height:1.3}
-  .why div+div{border-left:1px solid var(--line)}.why small{display:block;font-weight:500;color:var(--mut);font-size:13px}
-  .why .ic{font-size:30px}
-  .visit{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
-  .box{border:1px solid var(--line);border-radius:var(--r);padding:24px}
-  .box h3{font-size:20px;margin-bottom:10px}
-  .box p{margin:6px 0;color:#2c4535}
-  .box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}.box dt{color:var(--mut)}.box dd{font-weight:600;margin:0}
-  footer{background:var(--g1);color:#d8efde;margin-top:50px;padding:32px 0 20px;font-size:14px}
-  footer .fr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  footer b{color:#fff}
-  footer .copy{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px}
-  /* drawer */
-  .shade{position:fixed;inset:0;background:rgba(10,30,18,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
-  .shade.on{opacity:1;pointer-events:auto}
-  aside.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
-  aside.drawer.on{transform:none}
-  .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
-  .dh h3{font-size:20px}.dh button{font-size:26px;line-height:1;padding:2px 8px}
-  .db{flex:1;overflow:auto;padding:18px 22px}
-  .line-item{display:flex;align-items:center;gap:10px;background:var(--g4);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-weight:600}
-  .line-item span{flex:1}
-  .qty{display:flex;align-items:center;gap:6px}.qty button{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);font-weight:800}
-  .none{color:var(--mut);padding:10px 0 16px}
-  label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
-  .in{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
-  .in:focus{border-color:var(--g2);outline:none}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .seg button{border:1.5px solid var(--line);border-radius:10px;padding:11px;font-weight:700}
-  .seg button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
-  .chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px}
-  .err{color:var(--red);font-size:13px;font-weight:600;min-height:18px;margin-top:10px}
-  .df{padding:16px 22px;border-top:1px solid var(--line)}
-  .wa{width:100%;justify-content:center;background:#1fa855;color:#fff;border-radius:12px;padding:15px;font-weight:800;font-size:16px;display:flex;gap:8px}
-  .wa:hover{background:#178a45}.df small{display:block;color:var(--mut);margin-top:8px;font-size:12px}
-  .fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#1fa855;display:grid;place-items:center;z-index:35;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
-  @media(max-width:980px){.hero{grid-template-columns:1fr}.hero .txt{padding:28px 24px 0}.hero svg.art{max-height:230px}.trust{flex-direction:row;flex-wrap:wrap;padding:16px 20px}.catgrid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.promos,.visit{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}.why div+div{border-left:0}.why div:nth-child(n+3){border-top:1px solid var(--line)}}
-  @media(max-width:640px){.hrow{flex-wrap:wrap;gap:10px}.brand{order:1}.cartbtn{order:2;margin-left:auto}.search{order:3;flex-basis:100%}.topbar .rt{display:none}.catgrid{grid-template-columns:repeat(4,1fr);gap:8px}.cat{font-size:12px;padding:12px 2px 8px}.cat .e{width:48px;height:48px;font-size:24px}.grid{gap:10px}.card .pic{height:104px}.add{padding:7px 10px;font-size:13px}.card .foot span{display:none}.rx{padding:22px}.why{grid-template-columns:1fr}.why div:nth-child(n+2){border-top:1px solid var(--line)}}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a7a3b">
+  <meta name="description" content="Sri Sai Pharma, Whitefield, Bengaluru. Genuine medicines and healthcare products from a licensed pharmacy. Pick your items and send the order on WhatsApp.">
+  <title>Sri Sai Pharma | Medicines and healthcare in Whitefield, Bengaluru</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a7a3b'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g: #0a7a3b; --g-dark: #065a2b; --g-deep: #07381f; --g-soft: #e7f5ec; --g-mist: #f3faf5;
+      --gold: #f5b82e; --ink: #14221a; --muted: #5b6a61; --line: #e1ebe4; --bg: #f6faf7; --card: #fff; --danger: #c0392b; --wa: #1fa855;
+      --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --shadow: 0 10px 30px rgba(7, 56, 31, .10); --shadow-sm: 0 3px 12px rgba(7, 56, 31, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+    body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img, svg { max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 99; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .ic { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    /* top strip */
+    .strip { background: var(--g-deep); color: #cfe8d8; font-size: .8rem; }
+    .strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 7px 0; flex-wrap: wrap; }
+    .strip a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; } .strip a:hover { color: #fff; }
+    .strip .r { display: flex; gap: 18px; }
+
+    /* header */
+    header { position: sticky; top: 0; z-index: 40; background: #fff; box-shadow: 0 1px 0 var(--line); }
+    .top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 26px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg, var(--g), var(--g-dark)); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(10,122,59,.3); }
+    .brand-name { font-weight: 800; font-size: 1.28rem; line-height: 1.05; color: var(--g-dark); letter-spacing: -.01em; }
+    .brand-name small { display: block; font-weight: 500; font-size: .7rem; letter-spacing: .02em; color: var(--muted); }
+    .search { display: flex; max-width: 640px; width: 100%; margin-inline: auto; border: 2px solid var(--g); border-radius: 14px; overflow: hidden; background: #fff; }
+    .search input { flex: 1; min-width: 0; border: 0; padding: 12px 16px; font: inherit; font-size: .95rem; background: transparent; color: var(--ink); }
+    .search input:focus { outline: none; }
+    .search:focus-within { box-shadow: 0 0 0 4px rgba(10,122,59,.16); }
+    .search button { border: 0; background: var(--g); color: #fff; font-weight: 600; padding: 0 26px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .search button:hover { background: var(--g-dark); }
+    .acts { display: flex; gap: 10px; align-items: center; }
+    .call { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 6px 12px; border-radius: 12px; }
+    .call:hover { background: var(--g-mist); }
+    .call .ic { font-size: 1.5rem; color: var(--g); }
+    .call small { display: block; font-size: .7rem; color: var(--muted); line-height: 1.1; } .call b { font-size: .95rem; line-height: 1.2; }
+    .mylist { position: relative; display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer; background: var(--g-soft); color: var(--g-dark); font-weight: 700; padding: 11px 18px; border-radius: 14px; }
+    .mylist:hover { background: #d6eddd; }
+    .mylist .ic { font-size: 1.3rem; }
+    .badge { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #e11d48; color: #fff; font-size: .72rem; display: grid; place-items: center; border: 2px solid #fff; }
+    .badge[hidden] { display: none; }
+    .menu { display: none; border: 1px solid var(--line); background: #fff; border-radius: 12px; width: 44px; height: 44px; cursor: pointer; color: var(--g-dark); font-size: 1.4rem; place-items: center; }
+
+    .navbar { background: linear-gradient(90deg, var(--g-dark), var(--g)); border-radius: 16px; margin: 0 0 12px; position: relative; }
+    .navbar .in { display: flex; align-items: center; gap: 4px; padding: 6px 10px; flex-wrap: wrap; }
+    .allcat { display: inline-flex; align-items: center; gap: 9px; background: rgba(255,255,255,.14); color: #fff; border: 0; padding: 10px 16px; border-radius: 12px; font-weight: 600; cursor: pointer; margin-right: 10px; }
+    .allcat:hover { background: rgba(255,255,255,.22); }
+    .navbar a.nl { color: #eaf7ee; text-decoration: none; font-weight: 500; font-size: .92rem; padding: 10px 13px; border-radius: 10px; position: relative; }
+    .navbar a.nl:hover { background: rgba(255,255,255,.14); color: #fff; }
+    .navbar a.nl.on::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 3px; height: 2px; background: var(--gold); border-radius: 2px; }
+    .dd { position: absolute; left: 10px; top: calc(100% + 8px); background: #fff; border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 10px; width: min(560px, calc(100vw - 32px)); display: none; grid-template-columns: 1fr 1fr; gap: 4px; z-index: 50; }
+    .dd.open { display: grid; }
+    .dd button { display: flex; align-items: center; gap: 11px; border: 0; background: transparent; text-align: left; padding: 9px 10px; border-radius: 12px; cursor: pointer; color: var(--ink); font-weight: 500; }
+    .dd button:hover { background: var(--g-mist); }
+    .dd .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 1.15rem; flex: none; }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; cursor: pointer; font-weight: 600; text-decoration: none; padding: 13px 26px; border-radius: 14px; background: var(--g); color: #fff; transition: transform .15s, background .15s, box-shadow .15s; box-shadow: 0 8px 18px rgba(10,122,59,.28); }
+    .btn:hover { background: var(--g-dark); transform: translateY(-1px); }
+    .btn.ghost { background: #fff; color: var(--g-dark); border: 2px solid var(--g-dark); box-shadow: none; padding: 11px 24px; } .btn.ghost:hover { background: var(--g-soft); }
+    .btn.wa { background: var(--wa); box-shadow: 0 8px 18px rgba(31,168,85,.3); } .btn.wa:hover { background: #18934a; }
+    .btn.gold { background: var(--gold); color: var(--g-deep); box-shadow: 0 8px 18px rgba(245,184,46,.35); } .btn.gold:hover { background: #ffc94d; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+    /* hero */
+    .hero { position: relative; border-radius: 28px; overflow: hidden; background: radial-gradient(900px 420px at 78% 40%, #c9ecd3 0, transparent 62%), linear-gradient(120deg, #f1fbf4 0%, #dcf3e3 55%, #bfe6cb 100%); display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; min-height: 430px; }
+    .hero-copy { padding: 46px 20px 46px 46px; position: relative; z-index: 2; }
+    .pilltag { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--g-dark); font-weight: 600; font-size: .82rem; padding: 6px 14px 6px 8px; border-radius: 99px; box-shadow: var(--shadow-sm); }
+    .pilltag i { width: 22px; height: 22px; border-radius: 50%; background: var(--g); color: #fff; display: grid; place-items: center; font-style: normal; font-size: .7rem; }
+    .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.06; margin: 18px 0 14px; letter-spacing: -.025em; color: var(--ink); font-weight: 800; }
+    .hero h1 span { display: block; color: var(--g); }
+    .hero p.lead { font-size: 1.06rem; color: #34473c; max-width: 30em; margin: 0 0 26px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-art { position: relative; align-self: stretch; min-height: 340px; }
+    .hero-art svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .glass { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); width: 232px; background: rgba(255,255,255,.78); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; padding: 8px 18px; box-shadow: var(--shadow); }
+    .glass div { display: flex; align-items: center; gap: 13px; padding: 13px 0; font-weight: 600; font-size: .93rem; line-height: 1.25; }
+    .glass div + div { border-top: 1px solid rgba(10,122,59,.14); }
+    .glass .ic { font-size: 1.9rem; color: var(--g); background: var(--g-soft); padding: 8px; width: 46px; height: 46px; border-radius: 14px; }
+
+    /* sections */
+    section { padding: 40px 0 8px; }
+    .sh { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .sh h2 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -.02em; font-weight: 700; position: relative; padding-bottom: 10px; }
+    .sh h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 38px; height: 4px; border-radius: 4px; background: var(--g); }
+    .sh p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .link { color: var(--g-dark); font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; background: none; border: 0; cursor: pointer; } .link:hover { text-decoration: underline; }
+
+    .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .tile { display: flex; flex-direction: column; align-items: center; gap: 11px; padding: 18px 10px 16px; border: 1px solid var(--line); border-radius: 22px; background: #fff; cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--ink); transition: transform .18s, box-shadow .18s, border-color .18s; text-align: center; }
+    .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+    .tile .bub { width: 68px; height: 68px; border-radius: 22px; display: grid; place-items: center; font-size: 2rem; transition: transform .18s; }
+    .tile:hover .bub { transform: scale(1.08) rotate(-4deg); }
+    .tile small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; margin-top: -8px; }
+
+    .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .perk { border-radius: 24px; padding: 24px 24px; display: flex; align-items: center; gap: 18px; min-height: 124px; position: relative; overflow: hidden; }
+    .perk h3 { margin: 0 0 4px; font-size: 1.18rem; line-height: 1.2; } .perk p { margin: 0; font-size: .9rem; color: #3c4d43; }
+    .perk .pi { width: 64px; height: 64px; border-radius: 20px; background: rgba(255,255,255,.75); display: grid; place-items: center; font-size: 2rem; flex: none; }
+    .p1 { background: linear-gradient(120deg, #dff4e5, #c3ebd0); } .p1 .pi { color: var(--g); }
+    .p2 { background: linear-gradient(120deg, #ffe9f0, #fdd5e2); } .p2 .pi { color: #d6336c; }
+    .p3 { background: linear-gradient(120deg, #e2f0ff, #cde3fb); } .p3 .pi { color: #1971c2; }
+
+    /* shop */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 8px; scrollbar-width: thin; }
+    .tab { flex: none; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-weight: 500; font-size: .9rem; padding: 9px 16px; border-radius: 99px; cursor: pointer; }
+    .tab:hover { border-color: var(--g); } .tab.on { background: var(--g); border-color: var(--g); color: #fff; box-shadow: 0 6px 14px rgba(10,122,59,.25); }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .pc { min-width: 0; }
+    .pc { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; transition: box-shadow .18s, transform .18s; position: relative; }
+    .pc:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .pic { height: 118px; border-radius: 16px; display: grid; place-items: center; font-size: 3.2rem; margin-bottom: 14px; position: relative; overflow: hidden; }
+    .pic::before { content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.55); right: -34px; top: -34px; }
+    .pic .ic { position: relative; stroke-width: 1.5; }
+    .pc h4 { margin: 0; font-size: .98rem; line-height: 1.3; font-weight: 600; }
+    .pc .note { color: var(--muted); font-size: .82rem; margin: 3px 0 14px; }
+    .pc .act { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pc .act small { color: var(--g-dark); font-weight: 600; font-size: .74rem; background: var(--g-soft); padding: 3px 9px; border-radius: 99px; }
+    .add { border: 0; cursor: pointer; background: var(--g); color: #fff; font-weight: 600; font-size: .88rem; padding: 9px 16px; border-radius: 11px; display: inline-flex; align-items: center; gap: 6px; transition: background .15s; }
+    .add:hover { background: var(--g-dark); }
+    .step { display: inline-flex; align-items: center; background: var(--g-soft); border-radius: 11px; padding: 3px; }
+    .step button { width: 32px; height: 32px; border: 0; border-radius: 9px; background: #fff; color: var(--g-dark); font-weight: 700; font-size: 1.05rem; cursor: pointer; line-height: 1; }
+    .step button:hover { background: var(--g); color: #fff; }
+    .step b { min-width: 32px; text-align: center; font-size: .92rem; }
+    .none { grid-column: 1 / -1; text-align: center; padding: 38px 20px; background: #fff; border: 2px dashed #cfe0d4; border-radius: 22px; color: var(--muted); }
+    .none b { color: var(--ink); } .none .btn { margin-top: 14px; }
+    .more { display: flex; justify-content: center; margin-top: 22px; }
+
+    .rx { position: relative; overflow: hidden; background: linear-gradient(110deg, #d7f1de, #b8e5c5); border-radius: 26px; padding: 30px 40px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .rx .big { width: 86px; height: 86px; border-radius: 26px; background: #fff; color: var(--g); display: grid; place-items: center; font-size: 3rem; box-shadow: var(--shadow-sm); flex: none; }
+    .rx h3 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -.02em; } .rx p { margin: 0; color: #2f4a3a; max-width: 34em; }
+    .rx .btn { margin-left: auto; }
+    .rx::after { content: ""; position: absolute; right: -50px; top: -50px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.28); pointer-events: none; }
+
+    .why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .wc { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+    .wc .wi { width: 52px; height: 52px; border-radius: 16px; background: var(--g-soft); color: var(--g); display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 14px; }
+    .wc h3 { margin: 0 0 6px; font-size: 1.05rem; } .wc p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+    .hs { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; position: relative; counter-increment: s; }
+    .hs::before { content: counter(s); position: absolute; right: 20px; top: 14px; font-size: 3.4rem; font-weight: 800; color: var(--g-soft); line-height: 1; }
+    .hs .wi { width: 52px; height: 52px; border-radius: 16px; background: var(--g); color: #fff; display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 14px; }
+    .hs h3 { margin: 0 0 6px; font-size: 1.08rem; position: relative; } .hs p { margin: 0; color: var(--muted); font-size: .92rem; position: relative; }
+
+    .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 28px; }
+    .box h3 { margin: 0 0 16px; font-size: 1.35rem; color: var(--g-dark); }
+    .rows { display: grid; gap: 16px; }
+    .row { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+    .row .ri { width: 40px; height: 40px; border-radius: 12px; background: var(--g-soft); color: var(--g); display: grid; place-items: center; font-size: 1.2rem; }
+    .row small { display: block; color: var(--muted); } .row b { overflow-wrap: anywhere; }
+    .lic { background: linear-gradient(145deg, var(--g-dark), var(--g-deep)); color: #fff; border: 0; } .lic h3 { color: #fff; }
+    .lic .row .ri { background: rgba(255,255,255,.12); color: var(--gold); } .lic .row small { color: #b6d7c3; }
+
+    footer { background: var(--g-deep); color: #b6d7c3; margin-top: 56px; font-size: .92rem; }
+    .fgrid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 28px; padding: 44px 0 30px; }
+    footer h4 { margin: 0 0 14px; color: #fff; font-size: 1rem; }
+    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    footer a { text-decoration: none; } footer a:hover { color: #fff; }
+    footer .brand-name { color: #fff; } footer .brand-name small { color: #9cc7ac; } footer .brand-mark { background: var(--g); }
+    footer .about { margin: 14px 0 0; max-width: 28em; }
+    .fbar { border-top: 1px solid rgba(255,255,255,.12); padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .84rem; }
+    .fbar a { color: var(--gold); }
+
+    .fab { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); display: grid; place-items: center; box-shadow: 0 10px 26px rgba(0,0,0,.28); transition: transform .15s; }
+    .fab:hover { transform: scale(1.07); }
+
+    /* drawer */
+    .scrim { position: fixed; inset: 0; background: rgba(7,56,31,.45); backdrop-filter: blur(2px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .scrim.on { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: #fff; z-index: 61; transform: translateX(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; box-shadow: -20px 0 50px rgba(0,0,0,.18); }
+    .drawer.on { transform: none; }
+    .dh { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; background: linear-gradient(90deg, var(--g-dark), var(--g)); color: #fff; }
+    .dh h3 { margin: 0; font-size: 1.2rem; } .dh small { color: #cfeedb; font-size: .82rem; display: block; }
+    .x { border: 0; background: rgba(255,255,255,.18); color: #fff; width: 38px; height: 38px; border-radius: 12px; cursor: pointer; font-size: 1.2rem; display: grid; place-items: center; } .x:hover { background: rgba(255,255,255,.3); }
+    .db { padding: 18px 22px; overflow: auto; flex: 1; }
+    .cart { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+    .cart li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: var(--g-mist); border: 1px solid var(--line); border-radius: 14px; }
+    .cart .cb { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; flex: none; }
+    .cart .nm { flex: 1; font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; line-height: 1.3; }
+    .rm { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #fff; color: var(--danger); cursor: pointer; font-size: 1.1rem; }
+    .empty { text-align: center; padding: 26px 16px; color: var(--muted); border: 2px dashed #cfe0d4; border-radius: 18px; margin-bottom: 14px; }
+    .empty .ic { font-size: 2.4rem; color: var(--g); margin-bottom: 6px; }
+    label { display: block; font-weight: 600; font-size: .86rem; margin-bottom: 5px; }
+    input[type=text], input[type=tel], textarea { width: 100%; font: inherit; padding: 11px 13px; border: 1.5px solid #d3e0d7; border-radius: 12px; background: #fff; color: var(--ink); }
+    input:focus, textarea:focus { border-color: var(--g); outline: none; box-shadow: 0 0 0 3px rgba(10,122,59,.16); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; } .mt { margin-bottom: 12px; }
+    .seg { display: flex; gap: 8px; } .seg label { flex: 1; margin: 0; position: relative; }
+    .seg input { position: absolute; opacity: 0; }
+    .seg span { display: block; text-align: center; padding: 10px; border: 1.5px solid #d3e0d7; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: .9rem; }
+    .seg input:checked + span { background: var(--g); color: #fff; border-color: var(--g); }
+    .seg input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: .9rem; margin-bottom: 12px; }
+    .check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--g); }
+    .err { color: var(--danger); font-weight: 600; min-height: 1.3em; margin: 0 0 8px; font-size: .9rem; }
+    .fine { font-size: .78rem; color: var(--muted); margin: 10px 0 0; }
+    .df { padding: 16px 22px 20px; border-top: 1px solid var(--line); background: #fff; }
+    .notice { background: #fff8e6; border: 1px solid #f3dfa5; color: #6a5311; padding: 11px 13px; border-radius: 12px; font-size: .84rem; margin-bottom: 14px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(30px); background: var(--g-deep); color: #fff; padding: 12px 20px; border-radius: 99px; opacity: 0; pointer-events: none; transition: .25s; z-index: 80; font-size: .92rem; box-shadow: var(--shadow); }
+    .toast.show { opacity: 1; transform: translateX(-50%); }
+
+    @media (max-width: 1080px) {
+      .tiles { grid-template-columns: repeat(4, 1fr); } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .why { grid-template-columns: 1fr 1fr; }
+      .call { display: none; } .fgrid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; } .hero-copy { padding: 34px 26px 6px; } .hero-art { min-height: 270px; }
+      .glass { position: relative; right: auto; top: auto; transform: none; width: auto; margin: 0 20px 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px 10px; }
+      .glass div { flex-direction: column; text-align: center; font-size: .78rem; gap: 7px; } .glass div + div { border-top: 0; border-left: 1px solid rgba(10,122,59,.14); }
+      .hero-art svg.scene { display: none; } .hero-art { min-height: 0; }
+      .perks, .how, .visit { grid-template-columns: 1fr; }
+      .top { grid-template-columns: auto 1fr auto; gap: 12px; } .search { grid-column: 1 / -1; order: 3; max-width: none; }
+      .menu { display: grid; } .navbar .in { display: none; } .navbar.open .in { display: flex; flex-direction: column; align-items: stretch; } .navbar { background: none; }
+      .navbar.open { background: linear-gradient(90deg, var(--g-dark), var(--g)); }
+      .rx { padding: 24px; } .rx .btn { margin-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .pc .act small { display: none; } .pc .act { justify-content: flex-end; } .tiles { grid-template-columns: repeat(3, 1fr); gap: 10px; } .tile .bub { width: 56px; height: 56px; font-size: 1.7rem; border-radius: 18px; }
+      .tile { font-size: .82rem; padding: 14px 6px 12px; } .tile small { display: none; }
+      .why { grid-template-columns: 1fr; } .fgrid { grid-template-columns: 1fr; } .strip .hide-sm { display: none; } .pic { height: 96px; font-size: 2.6rem; } .pc { padding: 12px; }
+      .mylist span.t { display: none; } .mylist { padding: 11px 14px; } .two { grid-template-columns: 1fr; } .dd { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<div class="topbar"><div class="wrap">
-  <div><span>📞 <a id="tPhone" href="#"></a></span><span>✉ <a id="tMail" href="#"></a></span></div>
-  <div class="rt"><a href="#visit">Find us</a><a href="#" data-rx>Upload prescription</a></div>
-</div></div>
+  <div class="strip"><div class="wrap">
+    <span class="hide-sm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> Whitefield, Bengaluru · Licensed retail pharmacy</span>
+    <span class="r"><a id="topPhone" href="#"></a><a id="topWa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp us</a></span>
+  </div></div>
 
-<header class="main"><div class="wrap">
-  <div class="hrow">
-    <a class="brand" href="#top" aria-label="Sri Sai Pharma home">
-      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="12" fill="#0b6b32"/><path d="M19 9h8v10h10v8H27v10h-8V27H9v-8h10z" fill="#fff"/><path d="M27 37c0-9 5-14 12-15-1 8-5 13-12 15z" fill="#7ad28f"/></svg>
-      <span><b>SAI PHARMA</b><i>Your Health, Our Priority</i></span>
-    </a>
-    <form class="search" id="searchForm" role="search">
-      <input id="q" type="search" placeholder="Search medicines and health products" aria-label="Search medicines and health products" autocomplete="off">
-      <button type="submit">Search</button>
-    </form>
-    <button class="cartbtn" id="openCart" aria-label="Open my medicine list">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b6b32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg>
-      <em id="count">0</em><span>My list</span>
-    </button>
-  </div>
-</div>
-<div class="wrap"><nav class="cats" aria-label="Sections"><ul>
-  <li><a href="#top" class="on">Home</a></li>
-  <li><a href="#shop" data-cat="Medicines">Medicines</a></li>
-  <li><a href="#shop" data-cat="Healthcare">Healthcare</a></li>
-  <li><a href="#shop" data-cat="Baby care">Baby care</a></li>
-  <li><a href="#shop" data-cat="Wellness">Wellness</a></li>
-  <li><a href="#prescription">Prescription</a></li>
-  <li><a href="#visit">Visit us</a></li>
-  <li><a href="#contact">Contact us</a></li>
-</ul></nav></div>
-</header>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="#top" aria-label="Sri Sai Pharma home">
+          <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z" fill="#fff"/></svg></span>
+          <span class="brand-name">Sri Sai Pharma<small>Your health, our priority</small></span>
+        </a>
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <input id="q" type="search" placeholder="Search medicines, health products and more" aria-label="Search products">
+          <button type="submit"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-xs">Search</span></button>
+        </form>
+        <div class="acts">
+          <a class="call" id="hdrCall" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span><small>Call the pharmacy</small><b id="hdrPhone"></b></span></a>
+          <button class="mylist" id="openList" type="button" aria-label="Open my medicine list"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="t">My list</span><span class="badge" id="badge" hidden>0</span></button>
+          <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navbar" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </div>
+      <nav class="navbar" id="navbar" aria-label="Main"><div class="in">
+        <button class="allcat" id="allcat" type="button" aria-expanded="false" aria-controls="dd"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg> All categories <svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <a class="nl on" href="#top">Home</a>
+        <a class="nl" href="#shop" data-cat="medicines">Medicines</a>
+        <a class="nl" href="#shop" data-cat="devices">Healthcare</a>
+        <a class="nl" href="#shop" data-cat="baby">Baby care</a>
+        <a class="nl" href="#shop" data-cat="wellness">Wellness</a>
+        <a class="nl" href="#how">How it works</a>
+        <a class="nl" href="#visit">Contact us</a>
+      </div><div class="dd" id="dd" role="menu"></div></nav>
+    </div>
+  </header>
 
-<main id="top" class="wrap">
-  <section class="hero" aria-label="Welcome">
-    <div class="txt">
-      <h1>Healthcare <span>made simple.</span></h1>
-      <p>Make your medicine list, upload your prescription and send it to our pharmacist on WhatsApp.</p>
-      <div class="btns">
-        <a class="btn solid" href="#shop">🛒 Shop now</a>
-        <a class="btn line" href="#" data-rx>⬆ Upload prescription</a>
+  <main id="main">
+    <div class="wrap" id="top" style="padding-top:6px">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pilltag"><i>✓</i> Licensed pharmacy in Whitefield</span>
+          <h1>Healthcare <span>made simple.</span></h1>
+          <p class="lead">Pick your medicines and health products, send your list on WhatsApp, and our pharmacist confirms the price and stock before anything is packed.</p>
+          <div class="cta">
+            <button class="btn" type="button" data-open="list"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg> Make my list</button>
+            <button class="btn ghost" type="button" data-open="rx"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg> Send prescription</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="false">
+          <svg class="scene" viewBox="0 0 520 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="300" cy="230" r="190" fill="#fff" opacity=".45"/><circle cx="300" cy="230" r="130" fill="#fff" opacity=".5"/>
+            <g transform="rotate(-28 190 160)"><rect x="110" y="128" width="170" height="64" rx="32" fill="#fff"/><path d="M195 128h53a32 32 0 0 1 0 64h-53z" fill="#0a7a3b"/><rect x="122" y="138" width="60" height="9" rx="4.5" fill="#fff" opacity=".7"/></g>
+            <g transform="rotate(22 410 110)"><rect x="372" y="92" width="92" height="40" rx="20" fill="#f5b82e"/><path d="M418 92h26a20 20 0 0 1 0 40h-26z" fill="#fff"/></g>
+            <g><rect x="150" y="250" width="120" height="150" rx="22" fill="#fff"/><rect x="170" y="226" width="80" height="34" rx="10" fill="#0a7a3b"/><rect x="164" y="290" width="92" height="76" rx="12" fill="#e7f5ec"/><path d="M210 304v48M186 328h48" stroke="#0a7a3b" stroke-width="12" stroke-linecap="round"/></g>
+            <g><rect x="300" y="290" width="86" height="110" rx="18" fill="#fff"/><rect x="316" y="268" width="54" height="30" rx="9" fill="#f5b82e"/><rect x="312" y="318" width="62" height="50" rx="8" fill="#e7f5ec"/><path d="M322 336h42M322 348h28" stroke="#0a7a3b" stroke-width="5" stroke-linecap="round"/></g>
+            <g><circle cx="430" cy="330" r="46" fill="#fff"/><circle cx="430" cy="330" r="46" fill="none" stroke="#bfe6cb" stroke-width="4"/><path d="M430 338s-20-12-20-27a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 27-20 27z" fill="#0a7a3b"/></g>
+            <path d="M60 330c22-36 62-46 92-34-8 36-44 58-92 34z" fill="#7fcf99"/><path d="M60 330c26-14 50-26 76-34" stroke="#065a2b" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M470 220c-18-26-46-30-66-20 6 26 32 40 66 20z" fill="#9bdcb0"/>
+            <circle cx="95" cy="110" r="7" fill="#f5b82e"/><circle cx="470" cy="60" r="5" fill="#0a7a3b" opacity=".5"/><path d="M60 200h18M69 191v18" stroke="#0a7a3b" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+          </svg>
+          <div class="glass">
+            <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>100% genuine medicines</div>
+            <div><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/><path d="M12 8v4l3 2"/></svg>Quick confirmation on WhatsApp</div>
+            <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Pharmacist on duty</div>
+          </div>
+        </div>
       </div>
     </div>
-    <svg class="art" viewBox="0 0 420 300" role="img" aria-label="Medicine capsules and leaves">
-      <circle cx="220" cy="170" r="128" fill="#bfe6c6"/><circle cx="220" cy="170" r="92" fill="#0b6b32"/>
-      <g transform="rotate(-32 220 170)"><rect x="140" y="140" width="160" height="60" rx="30" fill="#fff"/><path d="M220 140h50a30 30 0 0 1 0 60h-50z" fill="#f4b942"/></g>
-      <path d="M95 250c-10-50 20-90 70-100-2 50-30 90-70 100z" fill="#2fa355"/><path d="M360 262c8-40-12-72-52-82 2 42 20 72 52 82z" fill="#7ad28f"/>
-      <rect x="318" y="62" width="62" height="62" rx="16" fill="#fff"/><path d="M345 76h8v14h14v8h-14v14h-8V98h-14v-8h14z" fill="#d33a3a"/>
-    </svg>
-    <div class="trust">
-      <div><span class="ic">✔</span><span>Genuine medicines<small>From licensed suppliers</small></span></div>
-      <div><span class="ic">💬</span><span>Order on WhatsApp<small>Pharmacist confirms price</small></span></div>
-      <div><span class="ic">🩺</span><span>Licensed pharmacy<small id="licSmall"></small></span></div>
+
+    <section><div class="wrap">
+      <div class="sh"><h2>Shop by category</h2><button class="link" type="button" data-cat="all" data-go="shop">View all items <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+      <div class="tiles" id="tiles"></div>
+    </div></section>
+
+    <section style="padding-top:28px"><div class="wrap">
+      <div class="perks">
+        <div class="perk p1"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/><path d="M8.5 9.5c.5 3 3 5.5 6 6l1.5-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg></span><div><h3>Order on WhatsApp</h3><p>Send your list in one tap. We reply with price and stock.</p></div></div>
+        <div class="perk p2"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h3>Pick up or home delivery</h3><p>Choose how you want it. Delivery is confirmed by the pharmacy.</p></div></div>
+        <div class="perk p3"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></span><div><h3>Pay when you receive</h3><p>No payment is taken on this page. You pay the pharmacy.</p></div></div>
+      </div>
+    </div></section>
+
+    <section id="shop"><div class="wrap">
+      <div class="sh"><div><h2 id="shopTitle">Popular items</h2></div><p id="shopCount"></p></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Categories"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="more"><button class="btn ghost" id="moreBtn" type="button" hidden>Show more items</button></div>
+    </div></section>
+
+    <section style="padding-top:34px"><div class="wrap">
+      <div class="rx">
+        <span class="big"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg></span>
+        <div><h3>Upload your prescription</h3><p>Send a clear photo of your doctor's prescription on WhatsApp and our pharmacist will check it and prepare your order.</p></div>
+        <button class="btn gold" type="button" data-open="rx">Send prescription <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <div class="sh"><h2>Why choose Sri Sai Pharma?</h2></div>
+      <div class="why">
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Genuine medicines</h3><p>Stock comes from licensed suppliers and every batch has its expiry date checked.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Proper GST bill</h3><p>Every sale comes with a GST tax invoice showing batch, expiry and MRP.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Pharmacist advice</h3><p>Ask about how to take a medicine, side effects or alternatives.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Reward points</h3><p>Registered customers earn reward points on purchases. Ask at the counter.</p></div>
+      </div>
+    </div></section>
+
+    <section id="how"><div class="wrap">
+      <div class="sh"><h2>How ordering works</h2><p>Three steps. No queues.</p></div>
+      <div class="how">
+        <div class="hs"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Make your list</h3><p>Tap Add on the items you need, or type a medicine name. Add your name and mobile number.</p></div>
+        <div class="hs"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/></svg></div><h3>Send on WhatsApp</h3><p>One tap opens WhatsApp with your list ready. Attach a photo of your prescription if you have one.</p></div>
+        <div class="hs"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>We confirm and pack</h3><p>The pharmacist checks stock and price, confirms with you, and keeps your order ready.</p></div>
+      </div>
+    </div></section>
+
+    <section id="visit"><div class="wrap">
+      <div class="sh"><h2>Visit us</h2></div>
+      <div class="visit">
+        <div class="box">
+          <h3>Sri Sai Pharma</h3>
+          <div class="rows">
+            <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b id="addr"></b><small><a id="map" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></small></div></div>
+            <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><div><b id="phone"></b><small>Call or WhatsApp</small></div></div>
+            <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b id="mail"></b><small>Email us</small></div></div>
+          </div>
+        </div>
+        <div class="box lic">
+          <h3>Licence details</h3>
+          <div class="rows">
+            <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6"/></svg></span><div><b id="dl"></b><small>Drug licence number</small></div></div>
+            <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><b id="reg"></b><small>Registered pharmacist number</small></div></div>
+            <div class="row"><span class="ri"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/></svg></span><div><b id="gst"></b><small>GSTIN</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z" fill="#fff"/></svg></span><span class="brand-name">Sri Sai Pharma<small>Your health, our priority</small></span></a>
+          <p class="about">A licensed retail pharmacy in Whitefield, Bengaluru. Medicines are sold as per the Drugs and Cosmetics Act. Prescription medicines need a valid prescription.</p>
+        </div>
+        <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="#shop">Shop items</a></li><li><a href="#how">How it works</a></li><li><a href="#visit">Contact us</a></li></ul></div>
+        <div><h4>Categories</h4><ul id="fcats"></ul></div>
+        <div><h4>Contact us</h4><ul><li id="fPhone"></li><li id="fMail"></li><li id="fAddr"></li></ul></div>
+      </div>
+      <div class="fbar"><span>© <span id="yr"></span> Sri Sai Pharma. All rights reserved.</span><span>Website by <a href="https://zavetra.tech" rel="noopener">Zavetra Tech &amp; AI</a></span></div>
     </div>
-  </section>
+  </footer>
 
-  <h2 class="sec">Shop by category <a href="#shop" data-cat="">View all</a></h2>
-  <div class="catgrid" id="cats"></div>
+  <a class="fab" id="fab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></svg></a>
 
-  <div class="promos">
-    <div class="promo p1"><h3>Genuine medicines</h3><p>Bought only from licensed suppliers and checked by our pharmacist.</p></div>
-    <div class="promo p2"><h3>Have a prescription?</h3><p>Send a clear photo on WhatsApp and we will pack it for you.</p><a href="#" data-rx style="font-weight:800;color:var(--g1)">Upload prescription →</a></div>
-    <div class="promo p3"><h3>Pickup or delivery</h3><p>Choose pickup, or ask for home delivery. We confirm it when we reply.</p></div>
-  </div>
-
-  <h2 class="sec" id="shop"><span id="shopTitle">Popular products</span> <a href="#" id="clearCat" hidden>Show all</a></h2>
-  <div class="grid" id="grid" aria-live="polite"></div>
-
-  <section class="rx" id="prescription">
-    <div class="big">📋</div>
-    <div class="t"><h3>Upload your prescription</h3><p>Prescription medicines (antibiotics and other Schedule H or H1 drugs) are sold only against a valid prescription from a registered doctor.</p></div>
-    <a class="btn solid" href="#" data-rx>Upload prescription →</a>
-  </section>
-
-  <h2 class="sec">Why choose Sri Sai Pharma?</h2>
-  <div class="why">
-    <div><span class="ic">🛡️</span><span>100% genuine<small>Licensed supply only</small></span></div>
-    <div><span class="ic">👩‍⚕️</span><span>Pharmacist checked<small>Every order is confirmed</small></span></div>
-    <div><span class="ic">💬</span><span>Easy ordering<small>Send your list on WhatsApp</small></span></div>
-    <div><span class="ic">📍</span><span>Local pharmacy<small>Whitefield, Bengaluru</small></span></div>
-  </div>
-
-  <h2 class="sec" id="visit">Visit us</h2>
-  <div class="visit" id="contact">
-    <div class="box">
-      <h3 id="vName"></h3>
-      <p id="vAddr"></p>
-      <p>📞 <a id="vPhone" href="#"></a></p>
-      <p>✉ <a id="vMail" href="#"></a></p>
-      <p style="margin-top:14px"><a class="btn solid" id="vMap" target="_blank" rel="noopener" href="#">Open in Google Maps</a></p>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
+    <div class="dh"><div><h3 id="dTitle">My medicine list</h3><small id="dCount">Send it to us on WhatsApp</small></div><button class="x" id="closeList" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="db">
+      <ul class="cart" id="cart"></ul>
+      <div class="empty" id="empty"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><div>Your list is empty.<br>Tap <b>Add</b> on any item to start.</div></div>
+      <div class="mt"><label for="med">Add a medicine that is not in the shop</label>
+        <div style="display:flex;gap:8px"><input id="med" type="text" placeholder="e.g. Paracetamol 650 mg" autocomplete="off"><button class="btn" id="addBtn" type="button" style="padding:10px 18px;box-shadow:none">Add</button></div></div>
+      <div class="two">
+        <div><label for="nm">Your name</label><input id="nm" type="text" autocomplete="name"></div>
+        <div><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digits"></div>
+      </div>
+      <div class="mt"><label>How do you want it?</label>
+        <div class="seg"><label><input type="radio" name="mode" value="Pickup" checked><span>Pick up</span></label><label><input type="radio" name="mode" value="Home delivery"><span>Home delivery</span></label></div></div>
+      <div class="mt" id="addrBox" hidden><label for="ad">Delivery address</label><textarea id="ad" rows="2" placeholder="House number, street, landmark"></textarea></div>
+      <label class="check"><input type="checkbox" id="rxChk"><span>I will send my prescription photo on WhatsApp.</span></label>
+      <div class="notice"><b>Prescription medicines</b> (antibiotics and other Schedule H or H1 drugs) are sold only against a valid prescription from a registered doctor.</div>
     </div>
-    <div class="box">
-      <h3>Licence details</h3>
-      <dl><dt>Drug licence</dt><dd id="dl"></dd><dt>Pharmacist reg.</dt><dd id="pr"></dd><dt>GSTIN</dt><dd id="gs"></dd></dl>
+    <div class="df">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn wa" id="send" type="button" style="width:100%"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/></svg> Send order on WhatsApp</button>
+      <p class="fine">Opens WhatsApp with your list. Availability and price are confirmed by the pharmacist.</p>
     </div>
-  </div>
-</main>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<footer><div class="wrap">
-  <div class="fr">
-    <div><b id="fName"></b><br>Your Health, Our Priority<br><span id="fAddr"></span></div>
-    <div><b>Quick links</b><br><a href="#shop">Shop</a> · <a href="#prescription">Prescription</a> · <a href="#visit">Visit us</a></div>
-    <div><b>Contact</b><br><a id="fPhone" href="#"></a><br><a id="fMail" href="#"></a></div>
-  </div>
-  <div class="copy"><span id="copy"></span><span>Website by Zavetra Tech &amp; AI</span></div>
-</div></footer>
+  <script>
+    // Edit these details when they change. Phone numbers are digits only (country code first for WhatsApp).
+    const SHOP = Object.freeze({
+      name: "Sri Sai Pharma",
+      phone: "7795339335",            // 10-digit number shown to customers and used for calls
+      whatsapp: "917795339335",       // same number with 91 in front; orders are sent here
+      email: "sai@gmail.com",
+      address: "White Field, Katamanallur Gate, Bengaluru",
+      drugLicence: "KA-861-249970",
+      pharmacistReg: "KA-861-249970",
+      gstin: "29BXBPR6933E1Z7"
+    });
 
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" href="#"><span style="font-size:28px">💬</span></a>
+    // Icons: 24x24 line icons. Content here is fixed markup written by us, never user text.
+    const P = {
+      pill: '<g transform="rotate(-45 12 12)"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M12 7.5v9"/></g>',
+      tablet: '<circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/>',
+      bottle: '<path d="M9.5 3h5v3l1.5 2.2V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V8.2L9.5 6z"/><path d="M8 13h8"/>',
+      syrup: '<path d="M9.5 3h5v3l1.5 2.2V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V8.2L9.5 6z"/><path d="M12 11.5v5M9.5 14h5"/>',
+      tube: '<path d="M7.5 3h9l-1 4h-7z"/><path d="M8.5 7 7.8 20a1 1 0 0 0 1 1h6.4a1 1 0 0 0 1-1L15.5 7"/>',
+      drop: '<path d="M12 3s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+      thermo: '<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+      bandage: '<g transform="rotate(-45 12 12)"><rect x="2" y="8" width="20" height="8" rx="4"/><rect x="9" y="8" width="6" height="8"/><path d="M11 11v.01M13 11v.01M11 13v.01M13 13v.01"/></g>',
+      sachet: '<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M6 7h12M6 17h12M10 12h4"/>',
+      box: '<path d="M3 8 12 3l9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+      heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+      pulse: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 11h3l1.5-2.5L13 13l1-2h3"/>',
+      leaf: '<path d="M5 19C5 10 10 5 20 5c0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',
+      baby: '<circle cx="12" cy="12" r="8"/><path d="M9 11v.01M15 11v.01M9.5 15a3.5 3.5 0 0 0 5 0M12 4c1 1 2.5 1.2 3 .5"/>',
+      sparkle: '<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+      jar: '<rect x="5" y="9" width="14" height="12" rx="3"/><rect x="6.5" y="4.5" width="11" height="4.5" rx="1.2"/><path d="M9 14.5h6"/>',
+      kit: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 10.5v6M9 13.5h6"/>',
+      mask: '<path d="M4 8.5c5-2.2 11-2.2 16 0V12c0 4-3.4 6.5-8 6.5S4 16 4 12z"/><path d="M4 10.5H2M20 10.5h2M8 12h8M8 15h8"/>',
+      meter: '<rect x="4" y="3" width="16" height="18" rx="3"/><rect x="7" y="6" width="10" height="5" rx="1"/><circle cx="12" cy="16" r="2"/>',
+      gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><path d="M4 17h16"/>',
+      shield: '<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+      venus: '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>',
+      glasses: '<circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 14 5 7M20.5 14 19 7"/>',
+      sanitizer: '<path d="M9 3h5v3"/><path d="M14 4.5h3"/><rect x="6" y="6" width="9" height="4" rx="1"/><rect x="5" y="10" width="11" height="11" rx="2.5"/><path d="M10.5 13.5v5M8 16h5"/>',
+      tooth: '<path d="M7 4c-2 0-3.5 1.5-3.5 4 0 2.5 1 3.5 1.5 6 .5 3 1 6 2.5 6 1.4 0 1.5-4 3.5-4s2.1 4 3.5 4c1.5 0 2-3 2.5-6 .5-2.5 1.5-3.5 1.5-6 0-2.5-1.5-4-3.5-4-1.5 0-2 1-4.5 1S8.5 4 7 4z"/>',
+      dumbbell: '<path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/>',
+      apple: '<path d="M12 7c-3-2-8-1-8 5 0 5 3 9 5 9 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c2 0 5-4 5-9 0-6-5-7-8-5z"/><path d="M12 7c0-2 1-3 3-4"/>',
+      mortar: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="m14 11 5-7"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+      eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      scale: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9a4 4 0 0 1 8 0"/><path d="m12 9 1.5-1.5"/>',
+      stick: '<path d="M15 4.5a3.5 3.5 0 0 0-6.7 1.5"/><path d="M15 4.5 10 21"/>',
+      brace: '<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M8 14v7M16 14v7M8 17h8"/>',
+      cloud: '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/><path d="M9 21v-2M12 21v-2M15 21v-2"/>',
+      needle: '<path d="m18 3 3 3M16 5l3 3-9.5 9.5-4 1 1-4zM13 8l3 3M4 20l3-3"/>'
+    };
+    const ico = (k) => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (P[k] || P.box) + '</svg>';
 
-<div class="shade" id="shade"></div>
-<aside class="drawer" id="drawer" aria-label="My medicine list" aria-hidden="true">
-  <div class="dh"><h3>My medicine list <span id="dcount" style="color:var(--mut);font-weight:600;font-size:15px"></span></h3><button id="closeCart" aria-label="Close">×</button></div>
-  <div class="db">
-    <div id="lines"></div>
-    <label class="f" for="own">Add another medicine</label>
-    <div style="display:flex;gap:8px"><input class="in" id="own" placeholder='e.g. "Metformin 500 mg"' autocomplete="off"><button class="add" id="ownAdd" type="button">Add</button></div>
-    <label class="f" for="nm">Your name</label><input class="in" id="nm" autocomplete="name">
-    <label class="f" for="ph">Mobile number</label><input class="in" id="ph" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel">
-    <label class="f">How do you want it?</label>
-    <div class="seg"><button type="button" id="mPick" class="on">Pick up</button><button type="button" id="mDel">Home delivery</button></div>
-    <div id="addrBox" hidden><label class="f" for="ad">Delivery address</label><textarea class="in" id="ad" rows="2"></textarea></div>
-    <label class="chk"><input type="checkbox" id="rxc"><span>I will send my prescription photo on WhatsApp.</span></label>
-    <div class="err" id="err" role="alert"></div>
-  </div>
-  <div class="df">
-    <button class="wa" id="send" type="button">Send order on WhatsApp</button>
-    <small>This opens WhatsApp with your list. Availability and price are confirmed by the pharmacist. No payment is taken here.</small>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
+    // Categories and items: [name, short note, icon, popular?]. Names are generic; the pharmacist confirms brand, price and stock.
+    const CATS = [
+      { id: "medicines", name: "Medicines", note: "Fever, cold, acidity", icon: "pill", bg: "#fde8ef", fg: "#d6336c", items: [
+        ["Paracetamol 650 mg", "Fever and body pain", "pill", 1], ["Cetirizine 10 mg", "Allergy relief", "tablet", 1], ["Antacid tablets", "Acidity and heartburn", "tablet", 1], ["ORS sachets", "Dehydration", "sachet", 1],
+        ["Cough syrup", "Dry or wet cough", "syrup", 1], ["Pain relief gel", "Muscle and joint pain", "tube"], ["Throat lozenges", "Sore throat", "tablet"], ["Digestive tablets", "Indigestion and gas", "pill"],
+        ["Eye drops (lubricant)", "Dry and tired eyes", "drop"], ["Nasal drops", "Blocked nose", "drop"], ["Anti-diarrhoeal tablets", "Loose motions", "pill"], ["Cold and flu tablets", "Cold, cough, fever", "pill"] ] },
+      { id: "devices", name: "Healthcare", note: "Devices and monitors", icon: "thermo", bg: "#e2f0ff", fg: "#1971c2", items: [
+        ["Digital thermometer", "Accurate and reliable", "thermo", 1], ["BP monitor", "Home blood pressure check", "gauge", 1], ["Pulse oximeter", "Oxygen and pulse", "pulse"], ["Nebuliser", "Breathing support", "cloud"],
+        ["Steam inhaler", "Cold and congestion", "cloud"], ["Weighing scale", "Digital body scale", "scale"], ["Hot water bag", "Pain and cramp relief", "bottle"], ["Heating pad", "Electric, for aches", "box"] ] },
+      { id: "diabetic", name: "Diabetic care", note: "Sugar monitoring", icon: "drop", bg: "#fff1d6", fg: "#e08a00", items: [
+        ["Glucometer", "Home sugar testing", "meter", 1], ["Glucose test strips", "Pack of 50", "box", 1], ["Lancets", "Finger prick needles", "needle"], ["Sugar-free sweetener", "Zero-sugar tablets", "jar"],
+        ["Diabetic nutrition drink", "Balanced shake", "jar"], ["Pen needles", "For insulin pens", "needle"], ["Foot care cream", "For dry, cracked feet", "tube"], ["Diabetic socks", "Soft and seamless", "brace"] ] },
+      { id: "baby", name: "Baby care", note: "Gentle for little ones", icon: "baby", bg: "#fff0e0", fg: "#e8590c", items: [
+        ["Baby diapers", "Soft and absorbent", "baby", 1], ["Baby wipes", "Gentle, fragrance light", "box", 1], ["Baby lotion", "Daily moisturiser", "bottle"], ["Baby powder", "Keeps skin dry", "jar"],
+        ["Feeding bottle", "Easy to clean", "bottle"], ["Baby shampoo", "No more tears", "bottle"], ["Diaper rash cream", "Soothes irritation", "tube"], ["Infant formula", "Ask pharmacist for stage", "jar"] ] },
+      { id: "wellness", name: "Wellness", note: "Vitamins and minerals", icon: "leaf", bg: "#e1f6e6", fg: "#2b8a3e", items: [
+        ["Vitamin C tablets", "Immunity support", "sun", 1], ["Multivitamin", "Daily nutrition", "pill", 1], ["Calcium + Vitamin D3", "Bone health", "pill"], ["Omega-3 capsules", "Heart and brain", "pill"],
+        ["Zinc tablets", "Immunity and recovery", "tablet"], ["Iron and folic acid", "Blood health", "tablet"], ["Vitamin D3", "Sunshine vitamin", "sun"], ["B-complex", "Energy and nerves", "pill"] ] },
+      { id: "skin", name: "Skincare", note: "Glow and protection", icon: "sparkle", bg: "#f3e8ff", fg: "#9c36b5", items: [
+        ["Moisturiser", "For dry skin", "jar", 1], ["Sunscreen SPF 50", "UVA and UVB", "tube", 1], ["Face wash", "Daily cleanser", "bottle"], ["Aloe vera gel", "Cool and soothing", "tube"],
+        ["Lip balm", "Soft, protected lips", "tube"], ["Body lotion", "24-hour moisture", "bottle"], ["Face wash for oily skin", "Controls oil", "bottle"], ["Under-eye cream", "Tired eyes", "jar"] ] },
+      { id: "nutrition", name: "Nutrition", note: "Energy and protein", icon: "apple", bg: "#ffe9e0", fg: "#d9480f", items: [
+        ["Glucose powder", "Instant energy", "jar", 1], ["Protein powder", "Muscle and recovery", "dumbbell"], ["Health drink", "Daily nourishment", "jar"], ["Oats", "High fibre breakfast", "apple"],
+        ["Energy bars", "Quick snack", "box"], ["Dry fruit mix", "Nuts and seeds", "apple"], ["Elderly nutrition shake", "Complete nutrition", "jar"], ["Electrolyte drink", "Rehydration", "sachet"] ] },
+      { id: "ayurvedic", name: "Ayurvedic", note: "Natural wellness", icon: "mortar", bg: "#eaf5dc", fg: "#5c940d", items: [
+        ["Chyawanprash", "Immunity tonic", "jar", 1], ["Honey", "Pure and natural", "jar"], ["Tulsi drops", "Cough and cold", "drop"], ["Ashwagandha", "Stress and stamina", "leaf"],
+        ["Giloy juice", "Immunity", "bottle"], ["Triphala", "Digestion", "leaf"], ["Herbal cough syrup", "Ayurvedic formula", "syrup"], ["Aloe vera juice", "Digestive wellness", "bottle"] ] },
+      { id: "firstaid", name: "First aid", note: "Cuts, burns, sprains", icon: "kit", bg: "#ffe3e3", fg: "#e03131", items: [
+        ["Bandage and cotton", "Basic dressing", "bandage", 1], ["Antiseptic liquid", "Cleans wounds", "bottle", 1], ["Antiseptic cream", "Cuts and scrapes", "tube"], ["Adhesive plasters", "Pack of 20", "bandage"],
+        ["Gauze and tape", "Wound dressing", "bandage"], ["Crepe bandage", "Sprains and strains", "bandage"], ["Burn cream", "Minor burns", "tube"], ["First aid kit", "Home essentials", "kit"] ] },
+      { id: "personal", name: "Personal care", note: "Hygiene every day", icon: "sanitizer", bg: "#d9f2f4", fg: "#0c8599", items: [
+        ["Hand sanitizer", "Kills germs", "sanitizer", 1], ["Face masks", "Pack of 50", "mask", 1], ["Toothpaste", "Daily care", "tooth"], ["Toothbrush", "Soft bristles", "tooth"],
+        ["Mouthwash", "Fresh breath", "bottle"], ["Shampoo", "Hair care", "bottle"], ["Hand wash", "Gentle liquid soap", "sanitizer"], ["Hair oil", "Nourishing", "bottle"] ] },
+      { id: "women", name: "Women's care", note: "Comfort and care", icon: "venus", bg: "#ffe0f0", fg: "#c2255c", items: [
+        ["Sanitary pads", "Soft and secure", "box", 1], ["Pregnancy test kit", "Quick home test", "meter"], ["Panty liners", "Daily freshness", "box"], ["Intimate wash", "Gentle and pH balanced", "bottle"],
+        ["Prenatal vitamins", "Before and during pregnancy", "pill"], ["Hot pack for cramps", "Period comfort", "bottle"], ["Maternity pads", "Extra absorbent", "box"], ["Breast feeding pads", "Comfortable", "box"] ] },
+      { id: "elderly", name: "Elderly care", note: "Support and comfort", icon: "glasses", bg: "#e8e6ff", fg: "#5f3dc4", items: [
+        ["Adult diapers", "Comfort and protection", "box", 1], ["Walking stick", "Adjustable height", "stick"], ["Knee support", "Joint comfort", "brace"], ["Back support belt", "Lower back relief", "brace"],
+        ["Cervical collar", "Neck support", "brace"], ["Pill organiser", "Weekly tablet box", "box"], ["Reading glasses", "Ask for power", "glasses"], ["Bed sheets (waterproof)", "Protects mattress", "box"] ] }
+    ];
+    const ICON_OF = {}; CATS.forEach((c) => c.items.forEach((i) => { ICON_OF[i[0].toLowerCase()] = { icon: i[2], cat: c }; }));
 
-<script>
-/* ===== Edit shop details here ===== */
-const SHOP = {
-  name: "Sri Sai Pharma",
-  phone: "7795339335",
-  whatsapp: "917795339335",
-  email: "sai@gmail.com",
-  address: "White Field, Katamanallur Gate, Bengaluru",
-  drugLicence: "KA-861-249970",
-  pharmacistReg: "KA-861-249970",
-  gstin: "29BXBPR6933E1Z7"
-};
-const CATS = [
-  ["Medicines","💊"],["Healthcare","❤️"],["Baby care","👶"],["Wellness","🌿"],
-  ["Skin care","🧴"],["Nutrition","🍯"],["Ayurvedic","🌱"],["First aid","🩹"]
-];
-const PRODUCTS = [
-  ["Paracetamol 650 mg","Fever and pain relief","Medicines","💊"],
-  ["ORS sachets","Stay hydrated","Healthcare","🥤"],
-  ["Cough syrup","For dry cough","Medicines","🧪"],
-  ["Antacid","Acidity and gas","Medicines","🫧"],
-  ["Cetirizine 10 mg","For allergy","Medicines","💊"],
-  ["Vitamin C tablets","Daily immunity","Nutrition","🍊"],
-  ["Glucose powder","Quick energy","Nutrition","🥛"],
-  ["Pain relief gel","For muscle and joint pain","Healthcare","🧴"],
-  ["Digital thermometer","Accurate and reliable","Healthcare","🌡️"],
-  ["Hand sanitizer","Everyday protection","Healthcare","🧼"],
-  ["Face masks","Pack of masks","First aid","😷"],
-  ["Bandage and cotton","Basic first aid","First aid","🩹"],
-  ["Baby diapers","Soft and absorbent","Baby care","👶"],
-  ["Baby lotion","Gentle on skin","Baby care","🍼"],
-  ["Multivitamin","Daily wellness","Wellness","🌿"],
-  ["Moisturiser","Dry skin care","Skin care","🧴"],
-  ["Ayurvedic cough drops","Herbal relief","Ayurvedic","🌱"],
-  ["Paracetamol 500 mg","Fever and body pain","Medicines","💊"],
-  ["Ibuprofen 400 mg","Pain and inflammation","Medicines","💊"],
-  ["Pantoprazole 40 mg","Acidity and heartburn","Medicines","💊"],
-  ["ORS powder (orange)","Rehydration drink","Healthcare","🥤"],
-  ["Electral glucose drink","Energy and hydration","Nutrition","🥤"],
-  ["Cold and flu tablets","Blocked nose and cold","Medicines","💊"],
-  ["Throat lozenges","Sore throat relief","Medicines","🍬"],
-  ["Antiseptic liquid","For cuts and wounds","First aid","🧴"],
-  ["Antiseptic cream","For minor cuts and burns","First aid","🧴"],
-  ["Adhesive bandages","Pack of strips","First aid","🩹"],
-  ["Crepe bandage","Sprain and support","First aid","🩹"],
-  ["Surgical gloves","Pack of gloves","First aid","🧤"],
-  ["Digital BP monitor","Blood pressure at home","Healthcare","🩺"],
-  ["Glucometer strips","For blood sugar testing","Healthcare","🩸"],
-  ["Pulse oximeter","Oxygen level check","Healthcare","📟"],
-  ["Steam inhaler","Relief from blocked nose","Healthcare","💨"],
-  ["Hot water bag","Pain and cramp relief","Healthcare","♨️"],
-  ["Calcium and vitamin D3","Bone health","Nutrition","🦴"],
-  ["Vitamin B complex","Energy and nerves","Nutrition","💊"],
-  ["Zinc tablets","Immunity support","Nutrition","💊"],
-  ["Protein powder","Daily protein","Nutrition","💪"],
-  ["Omega-3 capsules","Heart health","Wellness","🐟"],
-  ["Chyawanprash","Ayurvedic immunity","Ayurvedic","🍯"],
-  ["Tulsi drops","Herbal immunity","Ayurvedic","🌿"],
-  ["Aloe vera gel","Skin and burn care","Skin care","🌵"],
-  ["Sunscreen SPF 50","Sun protection","Skin care","☀️"],
-  ["Face wash","Daily cleansing","Skin care","🧼"],
-  ["Body lotion","Dry skin care","Skin care","🧴"],
-  ["Baby wipes","Gentle cleaning","Baby care","👶"],
-  ["Baby powder","Fresh and dry","Baby care","🍼"],
-  ["Baby cereal","Infant nutrition","Baby care","🥣"],
-  ["Feeding bottle","BPA-free bottle","Baby care","🍼"],
-  ["Sanitary pads","Pack of pads","Wellness","🌸"],
-  ["Adult diapers","Comfort and protection","Healthcare","🩲"],
-  ["Mosquito repellent","Protection from bites","Wellness","🦟"],
-  ["Eye drops (lubricant)","Dry and tired eyes","Medicines","👁️"],
-  ["Cotton roll","Pure absorbent cotton","First aid","☁️"]
-];
-const $ = id => document.getElementById(id);
-const tel = SHOP.phone, mailto = "mailto:" + SHOP.email;
-let cart = [], mode = "Pickup", activeCat = "", showAll = false;
-try { cart = JSON.parse(localStorage.getItem("saiCart") || "[]").filter(i => i && i.n && i.q > 0); } catch(e){}
-const save = () => { try { localStorage.setItem("saiCart", JSON.stringify(cart)); } catch(e){} };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const $ = (id) => document.getElementById(id);
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("saiCart") || "[]").filter((i) => i && typeof i.name === "string" && Number.isFinite(i.qty)); } catch (e) { cart = []; }
+    const save = () => { try { localStorage.setItem("saiCart", JSON.stringify(cart)); } catch (e) {} };
+    const state = { cat: "all", q: "", limit: 12 };
 
-/* static details */
-document.title = SHOP.name + " | Licensed pharmacy in Whitefield, Bengaluru";
-[["tPhone","fPhone","vPhone"]].flat().forEach(i => { $(i).textContent = "+91 " + tel; $(i).href = "tel:+91" + tel; });
-["tMail","fMail","vMail"].forEach(i => { $(i).textContent = SHOP.email; $(i).href = mailto; });
-$("vName").textContent = SHOP.name; $("fName").textContent = SHOP.name;
-$("vAddr").textContent = "📍 " + SHOP.address; $("fAddr").textContent = SHOP.address;
-$("dl").textContent = SHOP.drugLicence; $("pr").textContent = SHOP.pharmacistReg; $("gs").textContent = SHOP.gstin;
-$("licSmall").textContent = "Licence " + SHOP.drugLicence;
-$("vMap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SHOP.name + " " + SHOP.address);
-$("fab").href = "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent("Hello " + SHOP.name + ", I need some help.");
-$("copy").textContent = "© " + new Date().getFullYear() + " " + SHOP.name + ". All rights reserved.";
+    function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2000); }
+    const qtyOf = (name) => { const f = cart.find((i) => i.name.toLowerCase() === name.toLowerCase()); return f ? f.qty : 0; };
+    function setQty(name, qty) {
+      const k = cart.findIndex((i) => i.name.toLowerCase() === name.toLowerCase());
+      if (qty <= 0) { if (k > -1) cart.splice(k, 1); } else if (k > -1) cart[k].qty = Math.min(99, qty); else cart.push({ name: name, qty: 1 });
+      save(); renderAll();
+    }
+    function addByName(name) {
+      const clean = (name || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      if (!clean) { toast("Type a medicine name first."); return false; }
+      setQty(clean, qtyOf(clean) + 1); toast("Added " + clean); return true;
+    }
 
-/* categories */
-$("cats").innerHTML = CATS.map(([n,e]) => `<button class="cat" data-cat="${esc(n)}"><span class="e">${e}</span>${esc(n)}</button>`).join("");
+    /* categories, tiles, tabs */
+    function iconBox(cls, c, k) { const d = el("span", cls); d.style.background = c.bg; d.style.color = c.fg; d.innerHTML = ico(k); return d; }
+    function buildCategories() {
+      CATS.forEach((c) => {
+        const t = el("button", "tile"); t.type = "button"; t.append(iconBox("bub", c, c.icon), document.createTextNode(c.name)); t.append(el("small", "", c.note));
+        t.onclick = () => goCat(c.id); $("tiles").append(t);
+        const d = el("button"); d.type = "button"; d.setAttribute("role", "menuitem"); d.append(iconBox("dot", c, c.icon), document.createTextNode(c.name));
+        d.onclick = () => { closeDD(); goCat(c.id); }; $("dd").append(d);
+        const li = el("li"), a = el("a", "", c.name); a.href = "#shop"; a.onclick = () => setCat(c.id); li.append(a); $("fcats").append(li);
+      });
+    }
+    function buildTabs() {
+      const box = $("tabs"); box.replaceChildren();
+      const mk = (id, name, c) => { const b = el("button", "tab" + (state.cat === id ? " on" : "")); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(state.cat === id)); if (c) { const s = el("span"); s.style.display = "inline-flex"; s.style.color = state.cat === id ? "#fff" : c.fg; s.innerHTML = ico(c.icon); b.append(s); } b.append(document.createTextNode(name)); b.onclick = () => setCat(id); box.append(b); };
+      mk("all", "All items"); CATS.forEach((c) => mk(c.id, c.name, c));
+    }
+    function setCat(id) { state.cat = id; state.q = ""; $("q").value = ""; state.limit = 12; buildTabs(); renderGrid(); }
+    function goCat(id) { setCat(id); $("shop").scrollIntoView({ behavior: "smooth" }); }
 
-/* product pack illustrations */
-const TINT = {"Medicines":"#0b6b32","Healthcare":"#1e6fb8","Baby care":"#d9568a","Wellness":"#7a5bb8","Skin care":"#d9822b","Nutrition":"#e29a12","Ayurvedic":"#3f8f36","First aid":"#d33a3a"};
-function packType(n) {
-  n = n.toLowerCase();
-  if (/eye drops/.test(n)) return "dropper";
-  if (/sachet|ors |electral/.test(n + " ")) return "sachet";
-  if (/gel|cream|aloe|sunscreen|moisturi|lotion/.test(n)) return "tube";
-  if (/syrup|liquid|sanitizer|face wash|feeding|tulsi|repellent|cough drops/.test(n)) return "bottle";
-  if (/powder|protein|chyawanprash|cereal|glucose/.test(n)) return "jar";
-  if (/thermometer|monitor|oximeter|inhaler|glucometer/.test(n)) return "device";
-  if (/mg|tablet|capsule|vitamin|zinc|calcium|omega|multivit|lozenge|antacid|b complex/.test(n)) return "strip";
-  return "box";
-}
-function packLines(n) {
-  if (n.length <= 12) return [n];
-  const mid = n.length / 2; let best = -1, bd = 99;
-  for (let i = 0; i < n.length; i++) if (n[i] === " " && Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; }
-  if (best < 0) return [n.slice(0, 13)];
-  return [n.slice(0, best), n.slice(best + 1)].map(x => x.slice(0, 14));
-}
-function packText(n, x, y, fill, fs) {
-  return `<text text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="${fs}" fill="${fill}">` +
-    packLines(n).map((t, i) => `<tspan x="${x}" y="${y + i * (fs + 2)}">${esc(t)}</tspan>`).join("") + `</text>`;
-}
-function art(p) {
-  const n = p[0], c = TINT[p[2]] || "#0b6b32", t = packType(n);
-  let g = "";
-  if (t === "strip") {
-    let pk = "";
-    for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const x = 36 + i * 23, y = 48 + r * 26;
-      pk += `<rect x="${x - 9}" y="${y - 10}" width="18" height="20" rx="9" fill="#fff" stroke="#c6cfd6"/><rect x="${x - 5}" y="${y - 6}" width="10" height="12" rx="5" fill="${i % 2 ? "#f4b942" : "#f6f6f6"}" stroke="#d6dce1"/>`; }
-    g = `<rect x="16" y="12" width="108" height="86" rx="9" fill="#e9edf0" stroke="#c4ccd2"/><rect x="16" y="12" width="108" height="26" rx="9" fill="${c}"/><rect x="16" y="26" width="108" height="12" fill="${c}"/>${packText(n, 70, 25, "#fff", 8)}${pk}`;
-  } else if (t === "bottle") {
-    g = `<rect x="57" y="6" width="26" height="13" rx="3" fill="#2b2b2b"/><rect x="62" y="19" width="16" height="10" fill="#9a5316"/><rect x="40" y="28" width="60" height="72" rx="12" fill="#b8651b"/><rect x="40" y="28" width="14" height="72" rx="8" fill="#fff" opacity=".18"/><rect x="45" y="50" width="50" height="38" rx="4" fill="#fff"/><rect x="45" y="50" width="50" height="11" rx="4" fill="${c}"/>${packText(n, 70, 75, "#1c2b22", 8)}`;
-  } else if (t === "sachet") {
-    g = `<rect x="28" y="10" width="84" height="90" rx="4" fill="${c}"/><path d="M28 10h84M28 100h84" stroke="#fff" stroke-width="6" stroke-dasharray="3 3" opacity=".7"/><circle cx="70" cy="38" r="13" fill="#fff"/><path d="M66 31h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="${c}" transform="scale(.7) translate(30 15)"/>${packText(n, 70, 68, "#fff", 10)}`;
-  } else if (t === "tube") {
-    g = `<rect x="57" y="4" width="26" height="14" rx="3" fill="${c}"/><rect x="42" y="18" width="56" height="74" rx="9" fill="#fff" stroke="#cdd5db"/><rect x="42" y="38" width="56" height="30" fill="${c}"/>${packText(n, 70, 51, "#fff", 8)}<rect x="42" y="92" width="56" height="8" rx="2" fill="#cfd6dc"/>`;
-  } else if (t === "jar") {
-    g = `<rect x="36" y="12" width="68" height="18" rx="6" fill="#2b2b2b"/><rect x="32" y="30" width="76" height="68" rx="12" fill="#f4eee0" stroke="#e0d7c0"/><rect x="32" y="48" width="76" height="34" fill="${c}"/>${packText(n, 70, 62, "#fff", 8.5)}`;
-  } else if (t === "device") {
-    g = `<rect x="22" y="20" width="96" height="70" rx="14" fill="#f2f5f7" stroke="#c4ccd2"/><rect x="36" y="32" width="68" height="28" rx="5" fill="#16352a"/><text x="70" y="52" text-anchor="middle" font-family="monospace" font-weight="700" font-size="17" fill="#8df0a8">98.6</text><circle cx="70" cy="75" r="6" fill="${c}"/>${packText(n.length > 14 ? n.slice(0, 13) : n, 70, 100, c, 0)}`;
-  } else if (t === "dropper") {
-    g = `<rect x="60" y="4" width="20" height="18" rx="5" fill="${c}"/><rect x="64" y="22" width="12" height="10" fill="#cfe3ef"/><rect x="46" y="32" width="48" height="66" rx="10" fill="#d6ecf8" stroke="#b6d4e6"/><rect x="50" y="52" width="40" height="30" rx="3" fill="#fff"/><rect x="50" y="52" width="40" height="9" fill="${c}"/>${packText(n, 70, 73, "#1c2b22", 6.5)}`;
-  } else {
-    g = `<rect x="22" y="16" width="96" height="80" rx="7" fill="#fff" stroke="#cdd5db"/><rect x="22" y="16" width="96" height="30" rx="7" fill="${c}"/><rect x="22" y="34" width="96" height="12" fill="${c}"/>${packText(n, 70, 34, "#fff", 8.5)}<path d="M66 58h8v9h9v8h-9v9h-8v-9h-9v-8h9z" fill="${c}" opacity=".85"/>`;
-  }
-  return `<div class="pic" aria-hidden="true"><svg viewBox="0 0 140 110" width="100%" height="100%"><ellipse cx="70" cy="103" rx="38" ry="4" fill="rgba(0,0,0,.12)"/>${g}</svg></div>`;
-}
+    /* product grid */
+    function currentItems() {
+      let list = [];
+      CATS.forEach((c) => { if (state.cat === "all" || state.cat === c.id) c.items.forEach((i) => list.push({ n: i[0], note: i[1], icon: i[2], pop: !!i[3], c: c })); });
+      const q = state.q.toLowerCase();
+      if (q) list = list.filter((i) => (i.n + " " + i.note + " " + i.c.name).toLowerCase().includes(q));
+      else if (state.cat === "all") list.sort((a, b) => b.pop - a.pop);
+      return list;
+    }
+    function card(it) {
+      const d = el("div", "pc");
+      const pic = el("div", "pic"); pic.style.background = it.c.bg; pic.style.color = it.c.fg; pic.innerHTML = ico(it.icon); d.append(pic);
+      d.append(el("h4", "", it.n), el("p", "note", it.note));
+      const act = el("div", "act"); act.append(el("small", "", "Price on WhatsApp"));
+      const n = qtyOf(it.n);
+      if (!n) { const b = el("button", "add"); b.type = "button"; b.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; b.append(document.createTextNode("Add")); b.setAttribute("aria-label", "Add " + it.n + " to my list"); b.onclick = () => { setQty(it.n, 1); toast("Added " + it.n); }; act.append(b); }
+      else {
+        const s = el("div", "step"), m = el("button", "", "−"), p = el("button", "", "+"), q = el("b", "", String(n));
+        m.type = p.type = "button"; m.setAttribute("aria-label", "Less " + it.n); p.setAttribute("aria-label", "More " + it.n);
+        m.onclick = () => setQty(it.n, n - 1); p.onclick = () => setQty(it.n, n + 1); s.append(m, q, p); act.append(s);
+      }
+      d.append(act); return d;
+    }
+    function renderGrid() {
+      const list = currentItems(), g = $("grid"); g.replaceChildren();
+      const cat = CATS.find((c) => c.id === state.cat);
+      $("shopTitle").textContent = state.q ? "Results for “" + state.q.slice(0, 40) + "”" : cat ? cat.name : "Popular items";
+      $("shopCount").textContent = list.length + (list.length === 1 ? " item" : " items");
+      list.slice(0, state.limit).forEach((it) => g.append(card(it)));
+      if (!list.length) {
+        const n = el("div", "none"); n.append(el("div", "", "No item found."));
+        if (state.q) { const b = el("button", "btn"); b.type = "button"; b.textContent = "Add “" + state.q.slice(0, 40) + "” to my list"; b.onclick = () => { addByName(state.q); }; n.append(el("div", "", "You can still ask us for it. We will check stock for you."), b); }
+        g.append(n);
+      }
+      $("moreBtn").hidden = list.length <= state.limit;
+    }
 
-/* products */
-function render() {
-  const q = $("q").value.trim().toLowerCase();
-  const list = PRODUCTS.filter(p => (!activeCat || p[2] === activeCat) && (!q || (p[0] + " " + p[1] + " " + p[2]).toLowerCase().includes(q)));
-  $("shopTitle").textContent = activeCat || (q ? "Search results" : showAll ? "All products" : "Popular products");
-  $("clearCat").hidden = !activeCat && !q && !showAll;
-  document.querySelectorAll(".cat").forEach(b => b.classList.toggle("on", b.dataset.cat === activeCat));
-  const shown = (!activeCat && !q && !showAll) ? list.slice(0, 8) : list;
-  $("grid").innerHTML = shown.length ? shown.map(p => `
-    <article class="card">${art(p)}
-      <h3>${esc(p[0])}</h3><small>${esc(p[1])}</small>
-      <div class="foot"><span>Price on confirmation</span><button class="add" data-add="${esc(p[0])}">Add to list</button></div></article>`).join("")
-    : `<div class="empty"><p><b>"${esc($("q").value.trim())}"</b> is not in our quick list, but we may still have it.</p><p style="margin-top:12px"><button class="add" data-add="${esc($("q").value.trim())}">Add it to my list</button></p></div>`;
-}
-function setCat(c) { activeCat = c; showAll = c === ""; $("q").value = ""; render(); }
-document.addEventListener("click", e => {
-  const a = e.target.closest("[data-add]"); if (a) { add(a.dataset.add); return; }
-  const c = e.target.closest("[data-cat]"); if (c) { setCat(c.dataset.cat); if (c.tagName === "BUTTON") $("shop").scrollIntoView({behavior:"smooth"}); return; }
-  if (e.target.closest("[data-rx]")) { e.preventDefault(); $("rxc").checked = true; openCart(); }
-});
-$("clearCat").addEventListener("click", e => { e.preventDefault(); setCat(""); showAll = false; render(); });
-$("searchForm").addEventListener("submit", e => { e.preventDefault(); activeCat = ""; render(); $("shop").scrollIntoView({behavior:"smooth"}); });
-$("q").addEventListener("input", () => { activeCat = ""; render(); });
+    /* list drawer */
+    function renderCart() {
+      const ul = $("cart"); ul.replaceChildren();
+      cart.forEach((it) => {
+        const info = ICON_OF[it.name.toLowerCase()];
+        const li = el("li"), cb = el("span", "cb");
+        if (info) { cb.style.background = info.cat.bg; cb.style.color = info.cat.fg; cb.innerHTML = ico(info.icon); } else { cb.style.background = "#e7f5ec"; cb.style.color = "#0a7a3b"; cb.innerHTML = ico("pill"); }
+        const s = el("div", "step"), m = el("button", "", "−"), p = el("button", "", "+"), q = el("b", "", String(it.qty));
+        m.type = p.type = "button"; m.setAttribute("aria-label", "Less " + it.name); p.setAttribute("aria-label", "More " + it.name);
+        m.onclick = () => setQty(it.name, Math.max(1, it.qty - 1)); p.onclick = () => setQty(it.name, it.qty + 1); s.append(m, q, p);
+        const rm = el("button", "rm", "×"); rm.type = "button"; rm.setAttribute("aria-label", "Remove " + it.name); rm.onclick = () => setQty(it.name, 0);
+        li.append(cb, el("span", "nm", it.name), s, rm); ul.append(li);
+      });
+      $("empty").hidden = cart.length > 0;
+      const total = cart.reduce((a, i) => a + i.qty, 0);
+      $("badge").hidden = !cart.length; $("badge").textContent = cart.length;
+      $("dCount").textContent = cart.length ? cart.length + (cart.length === 1 ? " item" : " items") + " · " + total + " in total" : "Send it to us on WhatsApp";
+    }
+    function renderAll() { renderCart(); renderGrid(); }
 
-/* cart */
-let tt; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
-function add(name) {
-  name = name.trim().slice(0, 80); if (!name) return;
-  const f = cart.find(i => i.n.toLowerCase() === name.toLowerCase());
-  if (f) f.q = Math.min(f.q + 1, 99); else cart.push({n: name, q: 1});
-  save(); drawCart(); toast("Added " + name);
-}
-function drawCart() {
-  const total = cart.reduce((s, i) => s + i.q, 0);
-  $("count").textContent = total; $("dcount").textContent = cart.length ? "(" + cart.length + (cart.length === 1 ? " item)" : " items)") : "";
-  $("lines").innerHTML = cart.length ? cart.map((i, k) => `
-    <div class="line-item"><span>${esc(i.n)}</span>
-      <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Fewer">−</button><b>${i.q}</b><button data-q="${k}" data-d="1" aria-label="More">+</button></div>
-      <button data-rm="${k}" aria-label="Remove ${esc(i.n)}" style="color:var(--red);font-size:20px">×</button></div>`).join("")
-    : `<p class="none">Your list is empty. Add products from the shop, or type a medicine name below.</p>`;
-}
-$("lines").addEventListener("click", e => {
-  const q = e.target.closest("[data-q]"), r = e.target.closest("[data-rm]");
-  if (q) { const i = cart[+q.dataset.q]; i.q = Math.max(1, Math.min(99, i.q + +q.dataset.d)); }
-  if (r) cart.splice(+r.dataset.rm, 1);
-  save(); drawCart();
-});
-$("ownAdd").addEventListener("click", () => { add($("own").value); $("own").value = ""; });
-$("own").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("ownAdd").click(); } });
-function openCart() { $("drawer").classList.add("on"); $("shade").classList.add("on"); $("drawer").setAttribute("aria-hidden","false"); }
-function closeCart() { $("drawer").classList.remove("on"); $("shade").classList.remove("on"); $("drawer").setAttribute("aria-hidden","true"); }
-$("openCart").addEventListener("click", openCart); $("closeCart").addEventListener("click", closeCart); $("shade").addEventListener("click", closeCart);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
-function setMode(m) { mode = m; $("mPick").classList.toggle("on", m === "Pickup"); $("mDel").classList.toggle("on", m === "Home delivery"); $("addrBox").hidden = m !== "Home delivery"; }
-$("mPick").addEventListener("click", () => setMode("Pickup")); $("mDel").addEventListener("click", () => setMode("Home delivery"));
-$("ph").addEventListener("input", e => e.target.value = e.target.value.replace(/\D/g, ""));
+    let lastFocus = null;
+    function openDrawer(rx) {
+      lastFocus = document.activeElement; if (rx) $("rxChk").checked = true;
+      $("drawer").classList.add("on"); $("scrim").classList.add("on"); $("drawer").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; $("closeList").focus();
+    }
+    function closeDrawer() { $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); $("drawer").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+    $("openList").onclick = () => openDrawer(false); $("closeList").onclick = closeDrawer; $("scrim").onclick = closeDrawer;
+    document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => openDrawer(b.dataset.open === "rx")));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeDD(); } });
 
-$("send").addEventListener("click", () => {
-  const nm = $("nm").value.trim(), ph = $("ph").value.trim(), ad = $("ad").value.trim(), rx = $("rxc").checked, err = $("err");
-  if (!cart.length && !rx) return err.textContent = "Add at least one medicine, or tick the prescription box.";
-  if (!nm) return err.textContent = "Please enter your name.";
-  if (!/^[6-9]\d{9}$/.test(ph)) return err.textContent = "Enter a valid 10-digit mobile number.";
-  if (mode === "Home delivery" && !ad) return err.textContent = "Please enter your delivery address.";
-  err.textContent = "";
-  let m = "Hello " + SHOP.name + ", I would like to order:\n\n";
-  m += cart.length ? cart.map((i, k) => (k + 1) + ". " + i.n + " x " + i.q).join("\n") : "(Prescription attached)";
-  m += "\n\nName: " + nm + "\nMobile: " + ph + "\nOption: " + (mode === "Pickup" ? "Pickup" : "Home delivery - " + ad);
-  if (rx) m += "\nI am sending my prescription photo here.";
-  m += "\n\nPlease confirm availability and price.";
-  window.open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(m), "_blank", "noopener");
-});
+    $("addBtn").onclick = () => { if (addByName($("med").value)) { $("med").value = ""; } $("med").focus(); };
+    $("med").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("addBtn").click(); } });
+    document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", () => { $("addrBox").hidden = document.querySelector("input[name=mode]:checked").value !== "Home delivery"; }));
 
-render(); drawCart();
-</script>
+    $("send").onclick = () => {
+      const err = $("err"); err.textContent = "";
+      const name = $("nm").value.trim(); const phone = $("ph").value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+      const mode = document.querySelector("input[name=mode]:checked").value; const addr = $("ad").value.trim(); const rx = $("rxChk").checked;
+      if (!cart.length && !rx) { err.textContent = "Add at least one item, or tick the prescription box."; return; }
+      if (!name) { err.textContent = "Please enter your name."; $("nm").focus(); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = "Enter a valid 10-digit mobile number."; $("ph").focus(); return; }
+      if (mode === "Home delivery" && !addr) { err.textContent = "Enter your delivery address."; $("ad").focus(); return; }
+      const lines = cart.map((i, k) => (k + 1) + ". " + i.name + " x " + i.qty);
+      const msg = ["Hello " + SHOP.name + ", I would like to order:", ""].concat(lines.length ? lines : ["(Please see my prescription)"],
+        ["", "Name: " + name, "Mobile: " + phone, "Option: " + mode], mode === "Home delivery" ? ["Address: " + addr] : [], rx ? ["I will send my prescription photo here."] : [], ["", "Please confirm availability and price."]).join("\n");
+      window.open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    };
+
+    /* search, nav */
+    $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); state.q = $("q").value.trim(); state.cat = "all"; state.limit = 99; buildTabs(); renderGrid(); $("shop").scrollIntoView({ behavior: "smooth" }); });
+    $("q").addEventListener("input", () => { if (!$("q").value.trim() && state.q) { state.q = ""; state.limit = 12; renderGrid(); } });
+    $("moreBtn").onclick = () => { state.limit += 12; renderGrid(); };
+    document.querySelectorAll("[data-cat]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goCat(a.dataset.cat); $("navbar").classList.remove("open"); }));
+    function closeDD() { $("dd").classList.remove("open"); $("allcat").setAttribute("aria-expanded", "false"); }
+    $("allcat").onclick = (e) => { e.stopPropagation(); const o = $("dd").classList.toggle("open"); $("allcat").setAttribute("aria-expanded", String(o)); };
+    document.addEventListener("click", (e) => { if (!$("dd").contains(e.target)) closeDD(); });
+    $("menuBtn").onclick = () => { const o = $("navbar").classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded", String(o)); };
+    $("navbar").addEventListener("click", (e) => { if (e.target.closest("a.nl:not([data-cat])")) $("navbar").classList.remove("open"); });
+    document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { goCat(b.dataset.cat); }));
+
+    /* shop details */
+    const tel = "tel:+91" + SHOP.phone, wa = "https://wa.me/" + SHOP.whatsapp;
+    $("topPhone").href = tel; $("topPhone").textContent = "Call +91 " + SHOP.phone; $("topWa").href = wa; $("hdrCall").href = tel; $("hdrPhone").textContent = "+91 " + SHOP.phone; $("fab").href = wa;
+    $("phone").textContent = "+91 " + SHOP.phone; $("mail").textContent = SHOP.email; $("addr").textContent = SHOP.address;
+    $("fPhone").textContent = "+91 " + SHOP.phone; $("fMail").textContent = SHOP.email; $("fAddr").textContent = SHOP.address;
+    $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SHOP.name + ", " + SHOP.address);
+    $("dl").textContent = SHOP.drugLicence; $("reg").textContent = SHOP.pharmacistReg; $("gst").textContent = SHOP.gstin; $("yr").textContent = new Date().getFullYear();
+
+    buildCategories(); buildTabs(); renderAll();
+  </script>
 </body>
 </html>
