@@ -239,6 +239,38 @@
       .why { grid-template-columns: 1fr; } .fgrid { grid-template-columns: 1fr; } .strip .hide-sm { display: none; } .pic { height: 96px; font-size: 2.6rem; } .pc { padding: 12px; }
       .mylist span.t { display: none; } .mylist { padding: 11px 14px; } .two { grid-template-columns: 1fr; } .dd { grid-template-columns: 1fr; }
     }
+
+    /* v2: follow reference */
+    .strip .r a + a::before { content: "|"; margin-right: 18px; opacity: .5; }
+    .pic { background: linear-gradient(180deg, #fff, #f3faf5) !important; border: 1px solid var(--line); height: 150px; padding: 10px; }
+    .pic::before { display: none; }
+    .pic svg.pk { width: 100%; height: 100%; position: relative; font-size: inherit; stroke: none; fill: none; }
+    .offbadge { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--g); color: #fff; font-size: .7rem; font-weight: 700; padding: 3px 9px; border-radius: 8px; }
+    .priceRow { display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px; }
+    .priceRow b { font-size: 1.15rem; } .priceRow s { color: var(--muted); font-size: .85rem; } .priceRow em { font-style: normal; color: var(--muted); font-size: .8rem; }
+    .pc .note { margin-bottom: 8px; }
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ob { border-radius: 22px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 140px; overflow: hidden; position: relative; }
+    .ob h3 { margin: 0; font-size: 1.7rem; line-height: 1.1; letter-spacing: -.02em; } .ob h3 span { color: #e03131; }
+    .ob p { margin: 4px 0 12px; color: #34473c; }
+    .ob .chip { display: inline-block; background: var(--g-dark); color: #fff; font-weight: 600; font-size: .82rem; padding: 7px 16px; border-radius: 99px; border: 0; cursor: pointer; text-decoration: none; }
+    .ob .chip.dk { background: #111; }
+    .ob svg.art { width: 120px; height: 110px; flex: none; }
+    .ob1 { background: linear-gradient(120deg, #dff4e5, #c3ebd0); } .ob2 { background: linear-gradient(120deg, #ffe9f0, #fdd5e2); } .ob3 { background: linear-gradient(120deg, #e2f0ff, #cde3fb); }
+    .dots { display: flex; gap: 8px; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 3; }
+    .dots button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: #fff; opacity: .8; cursor: pointer; padding: 0; } .dots button.on { background: var(--g); opacity: 1; }
+    .why { gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 8px 0; }
+    .wc { display: flex; align-items: center; gap: 14px; border: 0; border-radius: 0; padding: 16px 24px; background: transparent; }
+    .wc + .wc { border-left: 1px solid var(--line); }
+    .wc .wi { margin: 0; flex: none; } .wc h3 { font-size: .98rem; margin: 0; line-height: 1.25; } .wc p { display: none; }
+    .fb { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+    .fbc { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .fbc h3 { margin: 0 0 6px; font-size: 1.25rem; } .fbc p { margin: 0 0 14px; color: var(--muted); max-width: 32em; }
+    .fbc .bigic { width: 70px; height: 70px; border-radius: 22px; background: var(--g-soft); color: var(--g); display: grid; place-items: center; font-size: 2.2rem; flex: none; }
+    .fbc.tag { background: linear-gradient(120deg, #e7f6ec, #cdeed8); border: 0; } .fbc.tag h3 { font-size: 1.7rem; color: var(--g-dark); line-height: 1.15; }
+    @media (max-width: 1080px) { .offers { grid-template-columns: 1fr; } .why { grid-template-columns: 1fr 1fr; } .wc + .wc { border-left: 0; } .fb { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .why { grid-template-columns: 1fr; } .pic { height: 120px; } .ob h3 { font-size: 1.4rem; } .ob svg.art { width: 84px; } }
+    .by { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; } .zlogo { background: #fff; border-radius: 10px; padding: 4px 10px; display: inline-flex; } .zlogo img { height: 28px; width: auto; display: block; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
@@ -247,7 +279,7 @@
 
   <div class="strip"><div class="wrap">
     <span class="hide-sm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> Whitefield, Bengaluru · Licensed retail pharmacy</span>
-    <span class="r"><a id="topPhone" href="#"></a><a id="topWa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp us</a></span>
+    <span class="r"><a id="topPhone" href="#"></a><a id="trackOrder" href="#" target="_blank" rel="noopener noreferrer">Track order</a><a href="#visit">Help</a><a href="#offers">Offers</a></span>
   </div></div>
 
   <header>
@@ -274,6 +306,8 @@
         <a class="nl" href="#shop" data-cat="devices">Healthcare</a>
         <a class="nl" href="#shop" data-cat="baby">Baby care</a>
         <a class="nl" href="#shop" data-cat="wellness">Wellness</a>
+        <a class="nl" href="#offers">Offers</a>
+        <a class="nl" href="#why">About us</a>
         <a class="nl" href="#how">How it works</a>
         <a class="nl" href="#visit">Contact us</a>
       </div><div class="dd" id="dd" role="menu"></div></nav>
@@ -285,8 +319,8 @@
       <div class="hero">
         <div class="hero-copy">
           <span class="pilltag"><i>✓</i> Licensed pharmacy in Whitefield</span>
-          <h1>Healthcare <span>made simple.</span></h1>
-          <p class="lead">Pick your medicines and health products, send your list on WhatsApp, and our pharmacist confirms the price and stock before anything is packed.</p>
+          <h1 id="hA">Healthcare <span id="hB">made simple.</span></h1>
+          <p class="lead" id="hP">Order medicines and healthcare products from the comfort of your home. Send your list on WhatsApp and our pharmacist confirms price and stock.</p>
           <div class="cta">
             <button class="btn" type="button" data-open="list"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg> Make my list</button>
             <button class="btn ghost" type="button" data-open="rx"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg> Send prescription</button>
@@ -304,6 +338,7 @@
             <path d="M470 220c-18-26-46-30-66-20 6 26 32 40 66 20z" fill="#9bdcb0"/>
             <circle cx="95" cy="110" r="7" fill="#f5b82e"/><circle cx="470" cy="60" r="5" fill="#0a7a3b" opacity=".5"/><path d="M60 200h18M69 191v18" stroke="#0a7a3b" stroke-width="4" stroke-linecap="round" opacity=".6"/>
           </svg>
+          <div class="dots" id="dots" role="tablist" aria-label="Banner"></div>
           <div class="glass">
             <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>100% genuine medicines</div>
             <div><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/><path d="M12 8v4l3 2"/></svg>Quick confirmation on WhatsApp</div>
@@ -318,13 +353,7 @@
       <div class="tiles" id="tiles"></div>
     </div></section>
 
-    <section style="padding-top:28px"><div class="wrap">
-      <div class="perks">
-        <div class="perk p1"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/><path d="M8.5 9.5c.5 3 3 5.5 6 6l1.5-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg></span><div><h3>Order on WhatsApp</h3><p>Send your list in one tap. We reply with price and stock.</p></div></div>
-        <div class="perk p2"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h3>Pick up or home delivery</h3><p>Choose how you want it. Delivery is confirmed by the pharmacy.</p></div></div>
-        <div class="perk p3"><span class="pi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></span><div><h3>Pay when you receive</h3><p>No payment is taken on this page. You pay the pharmacy.</p></div></div>
-      </div>
-    </div></section>
+    <section id="offers" style="padding-top:28px"><div class="wrap"><div class="offers" id="offerRow"></div></div></section>
 
     <section id="shop"><div class="wrap">
       <div class="sh"><div><h2 id="shopTitle">Popular items</h2></div><p id="shopCount"></p></div>
@@ -344,10 +373,18 @@
     <section><div class="wrap">
       <div class="sh"><h2>Why choose Sri Sai Pharma?</h2></div>
       <div class="why">
-        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Genuine medicines</h3><p>Stock comes from licensed suppliers and every batch has its expiry date checked.</p></div>
-        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Proper GST bill</h3><p>Every sale comes with a GST tax invoice showing batch, expiry and MRP.</p></div>
-        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Pharmacist advice</h3><p>Ask about how to take a medicine, side effects or alternatives.</p></div>
-        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Reward points</h3><p>Registered customers earn reward points on purchases. Ask at the counter.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>100% genuine<br>medicines</h3><p>Stock comes from licensed suppliers and every batch has its expiry date checked.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Proper GST<br>tax bill</h3><p>Every sale comes with a GST tax invoice showing batch, expiry and MRP.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Pharmacist<br>advice</h3><p>Ask about how to take a medicine, side effects or alternatives.</p></div>
+        <div class="wc"><div class="wi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>Reward points<br>for regulars</h3><p>Registered customers earn reward points on purchases. Ask at the counter.</p></div>
+      </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <div class="sh"><h2>Your feedback matters</h2></div>
+      <div class="fb">
+        <div class="fbc"><span class="bigic"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><div><h3>Tell us how we did</h3><p>Ordered from Sri Sai Pharma? Send us a quick message on WhatsApp. We read every note and use it to serve you better.</p><a class="btn wa" id="fbWa" href="#" target="_blank" rel="noopener noreferrer">Share feedback on WhatsApp</a></div></div>
+        <div class="fbc tag"><div><h3>Your health,<br>our priority.</h3><p style="margin:0">Stay healthy, stay happy!</p></div></div>
       </div>
     </div></section>
 
@@ -390,11 +427,11 @@
           <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z" fill="#fff"/></svg></span><span class="brand-name">Sri Sai Pharma<small>Your health, our priority</small></span></a>
           <p class="about">A licensed retail pharmacy in Whitefield, Bengaluru. Medicines are sold as per the Drugs and Cosmetics Act. Prescription medicines need a valid prescription.</p>
         </div>
-        <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="#shop">Shop items</a></li><li><a href="#how">How it works</a></li><li><a href="#visit">Contact us</a></li></ul></div>
+        <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="#why">About us</a></li><li><a href="#visit">Contact us</a></li><li><a href="#" id="fTrack" target="_blank" rel="noopener noreferrer">Track order</a></li></ul></div>
         <div><h4>Categories</h4><ul id="fcats"></ul></div>
         <div><h4>Contact us</h4><ul><li id="fPhone"></li><li id="fMail"></li><li id="fAddr"></li></ul></div>
       </div>
-      <div class="fbar"><span>© <span id="yr"></span> Sri Sai Pharma. All rights reserved.</span><span>Website by <a href="https://zavetra.tech" rel="noopener">Zavetra Tech &amp; AI</a></span></div>
+      <div class="fbar"><span>© <span id="yr"></span> Sri Sai Pharma. All rights reserved.</span><span class="by">Website by <a class="zlogo" href="https://zavetra.tech" rel="noopener" aria-label="Zavetra Tech and AI"><img src="zavetra-logo.png" alt="Zavetra Pharmacy Software" height="30"></a> <a href="https://zavetra.tech" rel="noopener">Zavetra Tech &amp; AI</a></span></div>
     </div>
   </footer>
 
@@ -482,43 +519,127 @@
     // Categories and items: [name, short note, icon, popular?]. Names are generic; the pharmacist confirms brand, price and stock.
     const CATS = [
       { id: "medicines", name: "Medicines", note: "Fever, cold, acidity", icon: "pill", bg: "#fde8ef", fg: "#d6336c", items: [
-        ["Paracetamol 650 mg", "Fever and body pain", "pill", 1], ["Cetirizine 10 mg", "Allergy relief", "tablet", 1], ["Antacid tablets", "Acidity and heartburn", "tablet", 1], ["ORS sachets", "Dehydration", "sachet", 1],
-        ["Cough syrup", "Dry or wet cough", "syrup", 1], ["Pain relief gel", "Muscle and joint pain", "tube"], ["Throat lozenges", "Sore throat", "tablet"], ["Digestive tablets", "Indigestion and gas", "pill"],
+        ["Paracetamol 500 mg", "Pain relief", "pill", 3, 45, 60], ["Cetirizine 10 mg", "Allergy relief", "tablet", 5], ["Antacid tablets", "Acidity and heartburn", "tablet", 5], ["ORS sachets", "Stay hydrated", "sachet", 2, 25, 40],
+        ["Cough syrup", "For dry cough", "syrup", 4, 75, 95], ["Pain relief gel", "Muscle and joint pain", "tube"], ["Throat lozenges", "Sore throat", "tablet"], ["Digestive tablets", "Indigestion and gas", "pill"],
         ["Eye drops (lubricant)", "Dry and tired eyes", "drop"], ["Nasal drops", "Blocked nose", "drop"], ["Anti-diarrhoeal tablets", "Loose motions", "pill"], ["Cold and flu tablets", "Cold, cough, fever", "pill"] ] },
       { id: "devices", name: "Healthcare", note: "Devices and monitors", icon: "thermo", bg: "#e2f0ff", fg: "#1971c2", items: [
-        ["Digital thermometer", "Accurate and reliable", "thermo", 1], ["BP monitor", "Home blood pressure check", "gauge", 1], ["Pulse oximeter", "Oxygen and pulse", "pulse"], ["Nebuliser", "Breathing support", "cloud"],
+        ["Digital thermometer", "Accurate and reliable", "thermo", 1, 199, 299], ["BP monitor", "Home blood pressure check", "gauge", 5], ["Pulse oximeter", "Oxygen and pulse", "pulse"], ["Nebuliser", "Breathing support", "cloud"],
         ["Steam inhaler", "Cold and congestion", "cloud"], ["Weighing scale", "Digital body scale", "scale"], ["Hot water bag", "Pain and cramp relief", "bottle"], ["Heating pad", "Electric, for aches", "box"] ] },
       { id: "diabetic", name: "Diabetic care", note: "Sugar monitoring", icon: "drop", bg: "#fff1d6", fg: "#e08a00", items: [
-        ["Glucometer", "Home sugar testing", "meter", 1], ["Glucose test strips", "Pack of 50", "box", 1], ["Lancets", "Finger prick needles", "needle"], ["Sugar-free sweetener", "Zero-sugar tablets", "jar"],
+        ["Glucometer", "Home sugar testing", "meter", 5], ["Glucose test strips", "Pack of 50", "box", 5], ["Lancets", "Finger prick needles", "needle"], ["Sugar-free sweetener", "Zero-sugar tablets", "jar"],
         ["Diabetic nutrition drink", "Balanced shake", "jar"], ["Pen needles", "For insulin pens", "needle"], ["Foot care cream", "For dry, cracked feet", "tube"], ["Diabetic socks", "Soft and seamless", "brace"] ] },
       { id: "baby", name: "Baby care", note: "Gentle for little ones", icon: "baby", bg: "#fff0e0", fg: "#e8590c", items: [
-        ["Baby diapers", "Soft and absorbent", "baby", 1], ["Baby wipes", "Gentle, fragrance light", "box", 1], ["Baby lotion", "Daily moisturiser", "bottle"], ["Baby powder", "Keeps skin dry", "jar"],
+        ["Baby diapers", "Soft and absorbent", "baby", 5], ["Baby wipes", "Gentle, fragrance light", "box", 5], ["Baby lotion", "Daily moisturiser", "bottle"], ["Baby powder", "Keeps skin dry", "jar"],
         ["Feeding bottle", "Easy to clean", "bottle"], ["Baby shampoo", "No more tears", "bottle"], ["Diaper rash cream", "Soothes irritation", "tube"], ["Infant formula", "Ask pharmacist for stage", "jar"] ] },
       { id: "wellness", name: "Wellness", note: "Vitamins and minerals", icon: "leaf", bg: "#e1f6e6", fg: "#2b8a3e", items: [
-        ["Vitamin C tablets", "Immunity support", "sun", 1], ["Multivitamin", "Daily nutrition", "pill", 1], ["Calcium + Vitamin D3", "Bone health", "pill"], ["Omega-3 capsules", "Heart and brain", "pill"],
+        ["Vitamin C tablets", "Immunity support", "sun", 5], ["Multivitamin", "Daily nutrition", "pill", 5], ["Calcium + Vitamin D3", "Bone health", "pill"], ["Omega-3 capsules", "Heart and brain", "pill"],
         ["Zinc tablets", "Immunity and recovery", "tablet"], ["Iron and folic acid", "Blood health", "tablet"], ["Vitamin D3", "Sunshine vitamin", "sun"], ["B-complex", "Energy and nerves", "pill"] ] },
       { id: "skin", name: "Skincare", note: "Glow and protection", icon: "sparkle", bg: "#f3e8ff", fg: "#9c36b5", items: [
-        ["Moisturiser", "For dry skin", "jar", 1], ["Sunscreen SPF 50", "UVA and UVB", "tube", 1], ["Face wash", "Daily cleanser", "bottle"], ["Aloe vera gel", "Cool and soothing", "tube"],
+        ["Moisturiser", "For dry skin", "jar", 5], ["Sunscreen SPF 50", "UVA and UVB", "tube", 5], ["Face wash", "Daily cleanser", "bottle"], ["Aloe vera gel", "Cool and soothing", "tube"],
         ["Lip balm", "Soft, protected lips", "tube"], ["Body lotion", "24-hour moisture", "bottle"], ["Face wash for oily skin", "Controls oil", "bottle"], ["Under-eye cream", "Tired eyes", "jar"] ] },
       { id: "nutrition", name: "Nutrition", note: "Energy and protein", icon: "apple", bg: "#ffe9e0", fg: "#d9480f", items: [
-        ["Glucose powder", "Instant energy", "jar", 1], ["Protein powder", "Muscle and recovery", "dumbbell"], ["Health drink", "Daily nourishment", "jar"], ["Oats", "High fibre breakfast", "apple"],
+        ["Glucose powder", "Instant energy", "jar", 5], ["Protein powder", "Muscle and recovery", "dumbbell"], ["Health drink", "Daily nourishment", "jar"], ["Oats", "High fibre breakfast", "apple"],
         ["Energy bars", "Quick snack", "box"], ["Dry fruit mix", "Nuts and seeds", "apple"], ["Elderly nutrition shake", "Complete nutrition", "jar"], ["Electrolyte drink", "Rehydration", "sachet"] ] },
       { id: "ayurvedic", name: "Ayurvedic", note: "Natural wellness", icon: "mortar", bg: "#eaf5dc", fg: "#5c940d", items: [
-        ["Chyawanprash", "Immunity tonic", "jar", 1], ["Honey", "Pure and natural", "jar"], ["Tulsi drops", "Cough and cold", "drop"], ["Ashwagandha", "Stress and stamina", "leaf"],
+        ["Chyawanprash", "Immunity tonic", "jar", 5], ["Honey", "Pure and natural", "jar"], ["Tulsi drops", "Cough and cold", "drop"], ["Ashwagandha", "Stress and stamina", "leaf"],
         ["Giloy juice", "Immunity", "bottle"], ["Triphala", "Digestion", "leaf"], ["Herbal cough syrup", "Ayurvedic formula", "syrup"], ["Aloe vera juice", "Digestive wellness", "bottle"] ] },
       { id: "firstaid", name: "First aid", note: "Cuts, burns, sprains", icon: "kit", bg: "#ffe3e3", fg: "#e03131", items: [
-        ["Bandage and cotton", "Basic dressing", "bandage", 1], ["Antiseptic liquid", "Cleans wounds", "bottle", 1], ["Antiseptic cream", "Cuts and scrapes", "tube"], ["Adhesive plasters", "Pack of 20", "bandage"],
+        ["Bandage and cotton", "Basic dressing", "bandage", 5], ["Antiseptic liquid", "Cleans wounds", "bottle", 5], ["Antiseptic cream", "Cuts and scrapes", "tube"], ["Adhesive plasters", "Pack of 20", "bandage"],
         ["Gauze and tape", "Wound dressing", "bandage"], ["Crepe bandage", "Sprains and strains", "bandage"], ["Burn cream", "Minor burns", "tube"], ["First aid kit", "Home essentials", "kit"] ] },
       { id: "personal", name: "Personal care", note: "Hygiene every day", icon: "sanitizer", bg: "#d9f2f4", fg: "#0c8599", items: [
-        ["Hand sanitizer", "Kills germs", "sanitizer", 1], ["Face masks", "Pack of 50", "mask", 1], ["Toothpaste", "Daily care", "tooth"], ["Toothbrush", "Soft bristles", "tooth"],
+        ["Hand sanitizer", "Kills germs", "sanitizer", 5], ["Face masks", "Pack of 50", "mask", 5], ["Toothpaste", "Daily care", "tooth"], ["Toothbrush", "Soft bristles", "tooth"],
         ["Mouthwash", "Fresh breath", "bottle"], ["Shampoo", "Hair care", "bottle"], ["Hand wash", "Gentle liquid soap", "sanitizer"], ["Hair oil", "Nourishing", "bottle"] ] },
       { id: "women", name: "Women's care", note: "Comfort and care", icon: "venus", bg: "#ffe0f0", fg: "#c2255c", items: [
-        ["Sanitary pads", "Soft and secure", "box", 1], ["Pregnancy test kit", "Quick home test", "meter"], ["Panty liners", "Daily freshness", "box"], ["Intimate wash", "Gentle and pH balanced", "bottle"],
+        ["Sanitary pads", "Soft and secure", "box", 5], ["Pregnancy test kit", "Quick home test", "meter"], ["Panty liners", "Daily freshness", "box"], ["Intimate wash", "Gentle and pH balanced", "bottle"],
         ["Prenatal vitamins", "Before and during pregnancy", "pill"], ["Hot pack for cramps", "Period comfort", "bottle"], ["Maternity pads", "Extra absorbent", "box"], ["Breast feeding pads", "Comfortable", "box"] ] },
       { id: "elderly", name: "Elderly care", note: "Support and comfort", icon: "glasses", bg: "#e8e6ff", fg: "#5f3dc4", items: [
-        ["Adult diapers", "Comfort and protection", "box", 1], ["Walking stick", "Adjustable height", "stick"], ["Knee support", "Joint comfort", "brace"], ["Back support belt", "Lower back relief", "brace"],
+        ["Adult diapers", "Comfort and protection", "box", 5], ["Walking stick", "Adjustable height", "stick"], ["Knee support", "Joint comfort", "brace"], ["Back support belt", "Lower back relief", "brace"],
         ["Cervical collar", "Neck support", "brace"], ["Pill organiser", "Weekly tablet box", "box"], ["Reading glasses", "Ask for power", "glasses"], ["Bed sheets (waterproof)", "Protects mattress", "box"] ] }
     ];
+
+    // Product pack drawings (generic packs, not real brands)
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function packType(n) {
+      n = n.toLowerCase();
+      if (/drops|eye/.test(n)) return "dropper";
+      if (/sachet|ors |electrolyte/.test(n + " ")) return "sachet";
+      if (/gel|cream|aloe vera gel|sunscreen|lip balm|ointment/.test(n)) return "tube";
+      if (/syrup|liquid|sanitizer|wash|shampoo|lotion|oil|juice|mouthwash|bottle/.test(n)) return "bottle";
+      if (/powder|protein|chyawanprash|oats|glucose|honey|sweetener|formula|drink|shake|moisturi/.test(n)) return "jar";
+      if (/thermometer|monitor|oximeter|nebuli|glucometer|scale|inhaler/.test(n)) return "device";
+      if (/mg|tablet|capsule|vitamin|zinc|calcium|omega|multivit|lozenge|antacid|b-complex|iron|triphala|ashwagandha/.test(n)) return "strip";
+      return "box";
+    }
+    function packLines(n) {
+      if (n.length <= 12) return [n];
+      const mid = n.length / 2; let best = -1, bd = 99;
+      for (let i = 0; i < n.length; i++) if (n[i] === " " && Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; }
+      if (best < 0) return [n.slice(0, 13)];
+      return [n.slice(0, best), n.slice(best + 1)].map((x) => x.slice(0, 14));
+    }
+    function packText(n, x, y, fill, fs) {
+      return '<text text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="' + fs + '" fill="' + fill + '">' + packLines(n).map((t, i) => '<tspan x="' + x + '" y="' + (y + i * (fs + 2)) + '">' + esc(t) + "</tspan>").join("") + "</text>";
+    }
+    function packSvg(n, c) {
+      const t = packType(n); let g = "";
+      if (t === "strip") {
+        let pk = ""; for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const x = 36 + i * 23, y = 48 + r * 26; pk += '<rect x="' + (x - 9) + '" y="' + (y - 10) + '" width="18" height="20" rx="9" fill="#fff" stroke="#c6cfd6"/><rect x="' + (x - 5) + '" y="' + (y - 6) + '" width="10" height="12" rx="5" fill="' + (i % 2 ? "#f4b942" : "#f6f6f6") + '" stroke="#d6dce1"/>'; }
+        g = '<rect x="16" y="12" width="108" height="86" rx="9" fill="#e9edf0" stroke="#c4ccd2"/><rect x="16" y="12" width="108" height="26" rx="9" fill="' + c + '"/><rect x="16" y="26" width="108" height="12" fill="' + c + '"/>' + packText(n, 70, 25, "#fff", 8) + pk;
+      } else if (t === "bottle") {
+        g = '<rect x="57" y="6" width="26" height="13" rx="3" fill="#2b2b2b"/><rect x="62" y="19" width="16" height="10" fill="#9a5316"/><rect x="40" y="28" width="60" height="72" rx="12" fill="#b8651b"/><rect x="40" y="28" width="14" height="72" rx="8" fill="#fff" opacity=".18"/><rect x="45" y="50" width="50" height="38" rx="4" fill="#fff"/><rect x="45" y="50" width="50" height="11" rx="4" fill="' + c + '"/>' + packText(n, 70, 75, "#1c2b22", 8);
+      } else if (t === "sachet") {
+        g = '<rect x="28" y="10" width="84" height="90" rx="4" fill="' + c + '"/><path d="M28 10h84M28 100h84" stroke="#fff" stroke-width="6" stroke-dasharray="3 3" opacity=".7"/><circle cx="70" cy="38" r="13" fill="#fff"/><path d="M66 31h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="' + c + '" transform="scale(.7) translate(30 15)"/>' + packText(n, 70, 68, "#fff", 10);
+      } else if (t === "tube") {
+        g = '<rect x="57" y="4" width="26" height="14" rx="3" fill="' + c + '"/><rect x="42" y="18" width="56" height="74" rx="9" fill="#fff" stroke="#cdd5db"/><rect x="42" y="38" width="56" height="30" fill="' + c + '"/>' + packText(n, 70, 51, "#fff", 8) + '<rect x="42" y="92" width="56" height="8" rx="2" fill="#cfd6dc"/>';
+      } else if (t === "jar") {
+        g = '<rect x="36" y="12" width="68" height="18" rx="6" fill="#2b2b2b"/><rect x="32" y="30" width="76" height="68" rx="12" fill="#f4eee0" stroke="#e0d7c0"/><rect x="32" y="48" width="76" height="34" fill="' + c + '"/>' + packText(n, 70, 62, "#fff", 8.5);
+      } else if (t === "device") {
+        g = '<rect x="22" y="20" width="96" height="70" rx="14" fill="#f2f5f7" stroke="#c4ccd2"/><rect x="36" y="32" width="68" height="28" rx="5" fill="#16352a"/><text x="70" y="52" text-anchor="middle" font-family="monospace" font-weight="700" font-size="17" fill="#8df0a8">98.6</text><circle cx="70" cy="75" r="6" fill="' + c + '"/>';
+      } else if (t === "dropper") {
+        g = '<rect x="60" y="4" width="20" height="18" rx="5" fill="' + c + '"/><rect x="64" y="22" width="12" height="10" fill="#cfe3ef"/><rect x="46" y="32" width="48" height="66" rx="10" fill="#d6ecf8" stroke="#b6d4e6"/><rect x="50" y="52" width="40" height="30" rx="3" fill="#fff"/><rect x="50" y="52" width="40" height="9" fill="' + c + '"/>' + packText(n, 70, 73, "#1c2b22", 6.5);
+      } else {
+        g = '<rect x="22" y="16" width="96" height="80" rx="7" fill="#fff" stroke="#cdd5db"/><rect x="22" y="16" width="96" height="30" rx="7" fill="' + c + '"/><rect x="22" y="34" width="96" height="12" fill="' + c + '"/>' + packText(n, 70, 34, "#fff", 8.5) + '<path d="M66 58h8v9h9v8h-9v9h-8v-9h-9v-8h9z" fill="' + c + '" opacity=".85"/>';
+      }
+      return '<svg class="pk" viewBox="0 0 140 110" aria-hidden="true"><ellipse cx="70" cy="103" rx="38" ry="4" fill="rgba(0,0,0,.12)"/>' + g + "</svg>";
+    }
+
+    // Offers shown on the home page. SAMPLE TEXT: edit or remove to match what the shop really offers.
+    const OFFERS = [
+      { cls: "ob1", big: 'Flat <span>20% OFF</span>', sub: "on Medicines", chip: "Use code: HEALTH20", art: "pills" },
+      { cls: "ob2", big: 'Up to <span>30% OFF</span>', sub: "on Wellness products", chip: "Shop now", dark: true, go: "wellness", art: "jar" },
+      { cls: "ob3", big: "Free delivery", sub: "on orders above ₹500", art: "scooter" }
+    ];
+    const OFFER_ART = {
+      pills: '<svg class="art" viewBox="0 0 120 110"><rect x="14" y="30" width="78" height="56" rx="8" fill="#e6ecef" stroke="#c4ccd2" transform="rotate(-10 53 58)"/><g transform="rotate(-10 53 58)"><circle cx="34" cy="48" r="8" fill="#fff" stroke="#c6cfd6"/><circle cx="56" cy="48" r="8" fill="#fff" stroke="#c6cfd6"/><circle cx="78" cy="48" r="8" fill="#fff" stroke="#c6cfd6"/><circle cx="34" cy="70" r="8" fill="#fff" stroke="#c6cfd6"/><circle cx="56" cy="70" r="8" fill="#fff" stroke="#c6cfd6"/><circle cx="78" cy="70" r="8" fill="#fff" stroke="#c6cfd6"/></g><g transform="rotate(35 92 80)"><rect x="72" y="70" width="42" height="18" rx="9" fill="#e03131"/><path d="M93 70h12a9 9 0 0 1 0 18H93z" fill="#1971c2"/></g></svg>',
+      jar: '<svg class="art" viewBox="0 0 120 110"><rect x="28" y="12" width="44" height="12" rx="4" fill="#2b2b2b"/><rect x="24" y="24" width="52" height="64" rx="10" fill="#8a3b12"/><rect x="28" y="42" width="44" height="30" rx="3" fill="#fff"/><path d="M34 54h32M34 62h22" stroke="#0a7a3b" stroke-width="4" stroke-linecap="round"/><rect x="74" y="38" width="30" height="50" rx="8" fill="#f5b82e"/><rect x="78" y="52" width="22" height="20" rx="3" fill="#fff"/><path d="M96 24c8-6 14-4 16 2-6 4-12 4-16-2z" fill="#7fcf99"/></svg>',
+      scooter: '<svg class="art" viewBox="0 0 120 110"><circle cx="30" cy="84" r="14" fill="#222"/><circle cx="30" cy="84" r="6" fill="#bbb"/><circle cx="96" cy="84" r="14" fill="#222"/><circle cx="96" cy="84" r="6" fill="#bbb"/><path d="M30 84h30l8-22h20l8 22" fill="none" stroke="#1971c2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="40" width="30" height="24" rx="4" fill="#f5b82e"/><circle cx="82" cy="30" r="9" fill="#f1c9a5"/><rect x="74" y="38" width="16" height="24" rx="6" fill="#e8590c"/></svg>'
+    };
+    function buildOffers() {
+      const row = $("offerRow"); row.replaceChildren();
+      OFFERS.forEach((o) => {
+        const d = el("div", "ob " + o.cls), t = el("div"), h = el("h3"); h.innerHTML = o.big; t.append(h, el("p", "", o.sub));
+        if (o.chip) { const c = el(o.go ? "button" : "span", "chip" + (o.dark ? " dk" : ""), o.chip); if (o.go) { c.type = "button"; c.onclick = () => goCat(o.go); } t.append(c); }
+        const a = document.createElement("div"); a.innerHTML = OFFER_ART[o.art] || ""; d.append(t, a.firstChild); row.append(d);
+      });
+    }
+
+    // Hero banner slides
+    const SLIDES = [
+      ["Healthcare ", "made simple.", "Order medicines and healthcare products from the comfort of your home. Send your list on WhatsApp and our pharmacist confirms price and stock."],
+      ["Your list, ", "one tap away.", "Pick items from 12 categories, add quantities and send the order to the pharmacy on WhatsApp."],
+      ["Send your ", "prescription.", "Share a clear photo of your doctor's prescription and our pharmacist will verify it before packing your order."]
+    ];
+    let slide = 0, slideTimer;
+    function showSlide(i) {
+      slide = i; const s = SLIDES[i];
+      $("hA").firstChild.nodeValue = s[0]; $("hB").textContent = s[1]; $("hP").textContent = s[2];
+      [...$("dots").children].forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", String(k === i)); });
+    }
+    function buildSlides() {
+      SLIDES.forEach((_, i) => { const b = el("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", "Banner " + (i + 1)); b.onclick = () => { showSlide(i); restartSlides(); }; $("dots").append(b); });
+      showSlide(0); restartSlides();
+    }
+    function restartSlides() { clearInterval(slideTimer); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) slideTimer = setInterval(() => showSlide((slide + 1) % SLIDES.length), 7000); }
     const ICON_OF = {}; CATS.forEach((c) => c.items.forEach((i) => { ICON_OF[i[0].toLowerCase()] = { icon: i[2], cat: c }; }));
 
     const $ = (id) => document.getElementById(id);
@@ -563,24 +684,28 @@
     /* product grid */
     function currentItems() {
       let list = [];
-      CATS.forEach((c) => { if (state.cat === "all" || state.cat === c.id) c.items.forEach((i) => list.push({ n: i[0], note: i[1], icon: i[2], pop: !!i[3], c: c })); });
+      CATS.forEach((c) => { if (state.cat === "all" || state.cat === c.id) c.items.forEach((i) => list.push({ n: i[0], note: i[1], icon: i[2], pop: i[3] || 0, price: i[4], mrp: i[5], c: c })); });
       const q = state.q.toLowerCase();
       if (q) list = list.filter((i) => (i.n + " " + i.note + " " + i.c.name).toLowerCase().includes(q));
-      else if (state.cat === "all") list.sort((a, b) => b.pop - a.pop);
+      else if (state.cat === "all") list.sort((a, b) => (a.pop || 99) - (b.pop || 99));
       return list;
     }
     function card(it) {
       const d = el("div", "pc");
-      const pic = el("div", "pic"); pic.style.background = it.c.bg; pic.style.color = it.c.fg; pic.innerHTML = ico(it.icon); d.append(pic);
+      const pic = el("div", "pic"); pic.innerHTML = packSvg(it.n, it.c.fg); d.append(pic);
+      if (it.price && it.mrp > it.price) d.append(el("span", "offbadge", Math.round((1 - it.price / it.mrp) * 100) + "% OFF"));
       d.append(el("h4", "", it.n), el("p", "note", it.note));
-      const act = el("div", "act"); act.append(el("small", "", "Price on WhatsApp"));
+      if (it.price) { const pr = el("div", "priceRow"); pr.append(el("b", "", "₹" + it.price)); if (it.mrp > it.price) pr.append(el("s", "", "₹" + it.mrp)); d.append(pr); }
+      if (!it.price) { const pr = el("div", "priceRow"); pr.append(el("em", "", "Price on WhatsApp")); d.append(pr); }
+      const act = el("div", "act");
       const n = qtyOf(it.n);
-      if (!n) { const b = el("button", "add"); b.type = "button"; b.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; b.append(document.createTextNode("Add")); b.setAttribute("aria-label", "Add " + it.n + " to my list"); b.onclick = () => { setQty(it.n, 1); toast("Added " + it.n); }; act.append(b); }
+      if (!n) { const b = el("button", "add"); b.type = "button"; b.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; b.append(document.createTextNode("Add to list")); b.setAttribute("aria-label", "Add " + it.n + " to my list"); b.onclick = () => { setQty(it.n, 1); toast("Added " + it.n); }; act.append(b); }
       else {
         const s = el("div", "step"), m = el("button", "", "−"), p = el("button", "", "+"), q = el("b", "", String(n));
         m.type = p.type = "button"; m.setAttribute("aria-label", "Less " + it.n); p.setAttribute("aria-label", "More " + it.n);
         m.onclick = () => setQty(it.n, n - 1); p.onclick = () => setQty(it.n, n + 1); s.append(m, q, p); act.append(s);
       }
+      act.style.justifyContent = "flex-start";
       d.append(act); return d;
     }
     function renderGrid() {
@@ -659,13 +784,13 @@
 
     /* shop details */
     const tel = "tel:+91" + SHOP.phone, wa = "https://wa.me/" + SHOP.whatsapp;
-    $("topPhone").href = tel; $("topPhone").textContent = "Call +91 " + SHOP.phone; $("topWa").href = wa; $("hdrCall").href = tel; $("hdrPhone").textContent = "+91 " + SHOP.phone; $("fab").href = wa;
+    $("topPhone").href = tel; $("topPhone").textContent = "Call +91 " + SHOP.phone; $("hdrCall").href = tel; $("hdrPhone").textContent = "+91 " + SHOP.phone; $("fab").href = wa; const trk = wa + "?text=" + encodeURIComponent("Hello " + SHOP.name + ", I would like to check the status of my order."); $("trackOrder").href = trk; $("fTrack").href = trk; $("fbWa").href = wa + "?text=" + encodeURIComponent("Hello " + SHOP.name + ", here is my feedback: ");
     $("phone").textContent = "+91 " + SHOP.phone; $("mail").textContent = SHOP.email; $("addr").textContent = SHOP.address;
     $("fPhone").textContent = "+91 " + SHOP.phone; $("fMail").textContent = SHOP.email; $("fAddr").textContent = SHOP.address;
     $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SHOP.name + ", " + SHOP.address);
     $("dl").textContent = SHOP.drugLicence; $("reg").textContent = SHOP.pharmacistReg; $("gst").textContent = SHOP.gstin; $("yr").textContent = new Date().getFullYear();
 
-    buildCategories(); buildTabs(); renderAll();
+    buildCategories(); buildTabs(); renderAll(); buildOffers(); buildSlides();
   </script>
 </body>
 </html>
